@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="#111827" name="theme-color"/>
-<meta content="Topic 3.5: Online Communities. Empty Tr.Sun Education lesson template for Edexcel IAL IT AS Unit 1." name="description"/>
-<title>Topic 3.5 – Online Communities | Tr.Sun Education</title>
-<style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Tr.Sun Education – Operating Online: Online Communities. Study notes covering online community platforms, reasons people join and monetisation methods.">
+  <title>Topic 03-05 – Online Communities | Tr.Sun Education</title>
+  <style>
     :root {
       --navy: #111827;
       --navy-soft: #1d293b;
@@ -1242,66 +1241,447 @@
     }
 
   
-    /* Empty lesson placeholder; design retained from the approved Tr.Sun Education lesson template. */
-    .placeholder { text-align:center; padding:clamp(30px,6vw,75px) 15px; border:2px dashed #ddd5f2; border-radius:16px; background:#faf9ff; }
-    .placeholder-symbol {display:grid;place-items:center; width:80px;height:80px;margin:0 auto 14px; border-radius:23px; background:#eee7ff; font-size:37px;}
-    .placeholder h3 {margin:4px 0 6px; color:#4934b5; font-size:clamp(21px,3vw,27px);}
-    .placeholder p {color:#64748b; max-width:530px; margin:0 auto; font-size:14px;}
-    .lesson-navigation a.dashboard-link {background:#4934b5; color:white; border-color:#4934b5;}
-    .lesson-navigation a.dashboard-link:hover {background:#34218c;}
-    .edit-anchor {min-height:14px;}
+    .platform-card { min-height: 100%; }
+    .platform-head { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+    .platform-icon { width:42px; height:42px; flex:none; display:grid; place-items:center; border-radius:13px; background:#fff; border:1px solid #e7e4f2; font-size:22px; box-shadow:0 3px 10px rgba(31,41,55,.05); }
+    .platform-head h4 { margin:0; font-size:16px; }
+    .platform-card p { margin:7px 0; }
+    .platform-purpose { display:block; margin-top:10px; padding-top:9px; border-top:1px solid rgba(100,116,139,.16); font-size:12.5px; color:#5f4a9a; font-weight:750; }
+    .reason-card { position:relative; padding-top:20px; }
+    .reason-number { display:inline-grid; place-items:center; width:28px; height:28px; border-radius:9px; background:#fff; border:1px solid #e1d8fa; color:#6748be; font-size:12px; font-weight:850; margin-bottom:10px; }
+    .method-panel { border:1px solid #e5e8f0; border-radius:16px; padding:20px; margin:18px 0; background:#fcfcff; }
+    .method-heading { display:flex; align-items:flex-start; gap:12px; margin-bottom:8px; }
+    .method-number { width:38px; height:38px; display:grid; place-items:center; border-radius:12px; background:#eee8ff; color:#5939b4; font-weight:900; flex:none; }
+    .method-heading h3 { margin:2px 0 0; }
+    .method-panel p:first-of-type { margin-top:8px; }
+    .method-flow { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; list-style:none; counter-reset:method; padding:0; margin:15px 0; }
+    .method-flow li { counter-increment:method; position:relative; margin:0; padding:35px 10px 12px; border:1px solid #e3e7f0; border-radius:11px; background:#fff; font-size:12px; line-height:1.55; color:#526176; }
+    .method-flow li::before { content:counter(method); position:absolute; top:9px; left:10px; width:21px; height:21px; border-radius:7px; display:grid; place-items:center; background:#7852d8; color:#fff; font-size:11px; font-weight:850; }
+    .method-key { margin-top:12px; padding:11px 14px; border-radius:10px; background:#f1edff; color:#51369f; font-size:13px; }
+    .tagline { color:#64748b; font-size:12.5px; font-weight:650; }
+    .context-answer { border:1px solid #dfe6f2; border-radius:14px; padding:18px 20px; background:#f9fbff; margin:18px 0; }
+    .context-answer h4 { margin:0 0 8px; color:#30436a; }
+    .context-answer p { margin:8px 0; }
+    .small-note { color:#64748b; font-size:12.5px; }
+    @media(max-width:900px) { .method-flow { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:620px) { .method-flow { grid-template-columns:1fr; } .method-panel { padding:16px; } }
+
   </style>
 </head>
-<body>
-<div aria-label="Reading progress" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="reading-progress" id="readingProgress" role="progressbar"></div>
-<header class="mobile-header">
-<button aria-controls="sidebar" aria-expanded="false" aria-label="Open lesson navigation" class="menu-toggle" id="menuToggle" type="button">☰</button>
-<div class="mobile-brand">Tr.Sun Education<span>Learn · Explore · Achieve</span></div>
-</header>
-<div aria-hidden="true" class="overlay" id="overlay"></div>
-<aside aria-label="Lesson navigation" class="sidebar" id="sidebar">
-<a aria-label="Tr.Sun Education Topic 3 dashboard" class="brand" href="topic-03.html">
-<div aria-hidden="true" class="brand-logo"><svg aria-hidden="true" fill="none" height="33" viewbox="0 0 40 40" width="33" xmlns="http://www.w3.org/2000/svg"><path d="M4 15.5 20 8l16 7.5L20 23 4 15.5Z" stroke="white" stroke-linejoin="round" stroke-width="2.4"></path><path d="M11 19.5V26c5.3 4.3 12.7 4.3 18 0v-6.5" stroke="white" stroke-linecap="round" stroke-width="2.4"></path><path d="M35.5 17v11" stroke="white" stroke-linecap="round" stroke-width="2.4"></path><circle cx="35.5" cy="30" fill="white" r="2"></circle></svg></div>
-<div><span class="brand-title">Tr.Sun Education</span><span class="brand-tagline">Learn · Explore · Achieve</span></div>
-</a>
-<div class="sidebar-scroll">
-<p class="sidebar-label">Current lesson</p>
-<div class="current-lesson"><span class="eyebrow">Topic 3 · Unit 1</span><strong>3.5 – Online Communities</strong><span>Edexcel IAL Information Technology</span></div>
-<p class="sidebar-label">On this page</p>
-<nav aria-label="Section navigation"><ol class="side-nav">
-<li><a class="active" href="#section-1"><span class="nav-num">01</span>Lesson content</a></li>
-</ol></nav>
-<p class="sidebar-label" style="margin-top:28px">Topic navigation</p>
-<div style="padding:0 9px"><a href="topic-03.html" style="display:block;padding:10px 12px;border:1px solid rgba(178,152,255,.25);border-radius:10px;color:#e5daff;text-decoration:none;font-size:12.5px;font-weight:750">← Topic 3 dashboard</a></div>
-</div>
-<div class="sidebar-foot">Edexcel International A Level IT<br/><strong>Created by Tr. Sun</strong><br/>© Tr.Sun Education</div>
-</aside>
-<main class="main" id="mainContent"><div class="content">
-<div class="breadcrumbs"><a href="index.html">Home</a><span class="sep">›</span><a href="topic-03.html">Topic 3</a><span class="sep">›</span><span>3.5 Online Communities</span></div>
-<section aria-labelledby="pageTitle" class="hero">
-<div class="badges"><span class="badge">🎓 AS Level</span><span class="badge">📘 Unit 1</span><span class="badge">Topic 3.5</span></div>
-<h1 id="pageTitle">Online Communities</h1>
-<p>Topic 3 · The Online Environment</p>
-<div class="hero-meta"><span>👥 Operating Online</span><span>📝 Lesson page template</span></div>
-</section>
-<div class="notice-intro"><strong>Lesson 3.5:</strong> This page is reserved for future lesson notes.</div>
-<section class="lesson-section" id="section-1">
-<div class="section-top"><div class="section-icon">👥</div><div><small>Section 01</small><h2>Lesson Content</h2></div></div>
-<!-- START LESSON NOTES: Replace the placeholder below with the complete notes for Topic 3.5. -->
-<div class="edit-anchor" id="lessonContent">
-<div class="placeholder">
-<div aria-hidden="true" class="placeholder-symbol">📖</div>
-<h3>Coming Soon</h3>
-<p>Lesson notes for Topic 3.5 will be added here.</p>
-</div>
-</div>
-<!-- END LESSON NOTES -->
-</section>
-<nav aria-label="Other lessons" class="lesson-navigation"><a href="topic-03-04.html">← Lesson 3.4</a><a class="dashboard-link" href="topic-03.html">Topic 3 Dashboard</a><a href="topic-03-06.html">Lesson 3.6 →</a></nav>
-<footer class="page-footer"><strong>Tr.Sun Education</strong><p>Edexcel International A Level IT</p><p>Created by <strong>Tr. Sun</strong></p></footer>
-</div></main>
-<button aria-label="Back to top" class="to-top" id="toTop" title="Back to top" type="button">↑</button>
-<script>
+<body id="top">
+  <div class="reading-progress" id="readingProgress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+  <header class="mobile-header">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open lesson navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+    <div class="mobile-brand">Tr.Sun Education<span>Learn · Explore · Achieve</span></div>
+  </header>
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Lesson navigation">
+    <a class="brand" href="topic-03.html" aria-label="Return to Topic 3 dashboard">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="33" height="33" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 15.5 20 8l16 7.5L20 23 4 15.5Z" stroke="white" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="M11 19.5V26c5.3 4.3 12.7 4.3 18 0v-6.5" stroke="white" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M35.5 17v11" stroke="white" stroke-width="2.4" stroke-linecap="round" />
+          <circle cx="35.5" cy="30" r="2" fill="white" />
+        </svg>
+      </div>
+      <div><span class="brand-title">Tr.Sun Education</span><span class="brand-tagline">Learn · Explore · Achieve</span></div>
+    </a>
+
+
+    <div class="sidebar-scroll">
+      <p class="sidebar-label">Current lesson</p>
+      <div class="current-lesson">
+        <span class="eyebrow">Topic 3</span>
+        <strong>3.5 – Online Communities</strong>
+      </div>
+
+
+      <p class="sidebar-label">On this page</p>
+      <nav id="pageNav" aria-label="Section navigation">
+        <ol class="side-nav">
+          <li><a href="#section-1"><span class="nav-num">01</span>Introduction</a></li>
+          <li><a href="#section-2"><span class="nav-num">02</span>Platforms</a></li>
+          <li><a href="#section-3"><span class="nav-num">03</span>Why people join</a></li>
+          <li><a href="#section-4"><span class="nav-num">04</span>Monetisation</a></li>
+          <li><a href="#section-5"><span class="nav-num">05</span>Five methods</a></li>
+          <li><a href="#section-6"><span class="nav-num">06</span>Compare methods</a></li>
+          <li><a href="#section-7"><span class="nav-num">07</span>Exam context</a></li>
+        </ol>
+      </nav>
+    </div>
+
+    <div class="sidebar-foot">
+      Information Technology<br>
+      <strong>Created by Tr. Sun</strong><br>
+      © Tr.Sun Education
+    </div>
+
+  </aside>
+
+  <main class="main" id="mainContent">
+    <div class="content">
+      
+      <div class="breadcrumbs">
+        <a href="index.html">Home</a>
+        <span class="sep">›</span>
+        <a href="topic-03.html">Topic 3</a>
+        <span class="sep">›</span>
+        <span>3.5 Online Communities</span>
+      </div>
+
+      <section class="hero" aria-labelledby="pageTitle">
+        <div class="badges" style="letter-spacing: 2px;">
+          <span class="badge" >UNIT 1 · TOPIC 3 · LESSON 5</span>
+        </div>
+        <h1 id="pageTitle">Online Communities</h1>
+        <p>Understand what online communities are, why people join them, which platforms support them, and how their owners can earn money through different monetisation methods.</p>
+      </section>
+
+
+      <section class="lesson-section" id="section-1">
+        <div class="section-top">
+          <div class="section-icon">👥</div>
+          <div><small>Section 01</small><h2>What Is an Online Community?</h2></div>
+        </div>
+        <div class="definition">
+          <div class="callout-title">Key definition</div>
+          <p>An <strong>online community</strong> is a group of people who communicate, interact and share information with one another through the Internet, usually because they have a shared interest, purpose or profession.</p>
+        </div>
+        <p>Online communities are normally created by an individual or an organisation. They use websites, applications or other online platforms that allow members to communicate and share content.</p>
+        <p>Members do not need to live in the same place or meet face to face. They can take part from different towns, countries and time zones.</p>
+        <h3>What do members do in an online community?</h3>
+        <div class="cards three">
+          <article class="mini-card purple"><h4>💬 Communicate</h4><p>Send messages, ask questions, reply to discussions and take part in conversations.</p></article>
+          <article class="mini-card blue"><h4>📤 Share content</h4><p>Post photographs, videos, links, documents, advice and other useful information.</p></article>
+          <article class="mini-card green"><h4>🤝 Interact</h4><p>Comment on posts, exchange ideas, provide feedback and help other members.</p></article>
+        </div>
+        <div class="example"><strong>Example:</strong><p>People who enjoy playing chess can join an online chess community. They can discuss strategies, share games, ask questions and play with other members, even when those members live in different countries.</p></div>
+        <div class="tip"><strong>Remember:</strong><p>An online community is not simply the website or application. It is the <strong>group of people</strong> who use the platform to communicate and interact because they have something in common.</p></div>
+      </section>
+
+      <section class="lesson-section" id="section-2">
+        <div class="section-top">
+          <div class="section-icon">📱</div>
+          <div><small>Section 02</small><h2>Common Online Community Platforms</h2></div>
+        </div>
+        <p>An <strong>online community platform</strong> is a website or application that provides tools for people to communicate, interact and share content. Different platforms have different features and are commonly used for different purposes.</p>
+        <div class="cards">
+          <article class="mini-card purple platform-card">
+            <div class="platform-head"><div class="platform-icon">f</div><h4>Facebook</h4></div>
+            <p>A social media platform where people share updates, photographs, videos and information with family and friends. Users can also create or join Groups based on shared interests.</p>
+            <div class="example"><strong>Example:</strong><p>A photography group shares pictures, discusses cameras and gives feedback.</p></div>
+            <span class="platform-purpose">Main purpose: Connecting with people and interest groups</span>
+          </article>
+          <article class="mini-card peach platform-card">
+            <div class="platform-head"><div class="platform-icon">◎</div><h4>Instagram</h4></div>
+            <p>A social media platform mainly used to share photographs and short videos. Users can follow accounts, like and comment on posts, and send direct messages.</p>
+            <div class="example"><strong>Example:</strong><p>A traveller posts photographs of places they visit and interacts with other travel lovers.</p></div>
+            <span class="platform-purpose">Main purpose: Sharing photographs and visual content</span>
+          </article>
+          <article class="mini-card blue platform-card">
+            <div class="platform-head"><div class="platform-icon">👽</div><h4>Reddit</h4></div>
+            <p>A platform containing many communities about a wide range of interests. These communities are commonly called <strong>subreddits</strong>. Members post questions, discussions and information.</p>
+            <div class="example"><strong>Example:</strong><p>A beginner programmer asks questions and receives advice from experienced developers.</p></div>
+            <span class="platform-purpose">Main purpose: Discussions about a wide range of interests</span>
+          </article>
+          <article class="mini-card cyan platform-card">
+            <div class="platform-head"><div class="platform-icon">♪</div><h4>TikTok</h4></div>
+            <p>A social media platform mainly used to create and share short videos. Videos can be educational, informative or entertaining.</p>
+            <div class="example"><strong>Example:</strong><p>A science teacher shares short educational videos that viewers can watch and comment on.</p></div>
+            <span class="platform-purpose">Main purpose: Sharing short videos</span>
+          </article>
+          <article class="mini-card yellow platform-card">
+            <div class="platform-head"><div class="platform-icon">P</div><h4>Pinterest</h4></div>
+            <p>A platform where users discover, collect and organise ideas related to interests or personal projects. Saved ideas can be organised into collections called <strong>boards</strong>.</p>
+            <div class="example"><strong>Example:</strong><p>Someone planning a bedroom makeover collects ideas about furniture, colours and decoration.</p></div>
+            <span class="platform-purpose">Main purpose: Collecting ideas and inspiration</span>
+          </article>
+          <article class="mini-card green platform-card">
+            <div class="platform-head"><div class="platform-icon">💬</div><h4>WeChat</h4></div>
+            <p>A messaging and calling application that allows people to communicate using text messages, voice calls and video calls. It also supports sharing and social interaction.</p>
+            <div class="example"><strong>Example:</strong><p>Classmates send messages, discuss homework and make group video calls.</p></div>
+            <span class="platform-purpose">Main purpose: Messaging and calling</span>
+          </article>
+        </div>
+        <h3>Platform comparison</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Platform</th><th>Main use</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td>Facebook</td><td>Sharing information with family and friends; joining groups</td><td>Joining a photography group</td></tr>
+              <tr><td>Instagram</td><td>Sharing photographs and visual content</td><td>Posting travel photographs</td></tr>
+              <tr><td>Reddit</td><td>Discussing a wide range of interests</td><td>Asking programming questions</td></tr>
+              <tr><td>TikTok</td><td>Sharing short videos</td><td>Watching educational videos</td></tr>
+              <tr><td>Pinterest</td><td>Collecting and organising ideas</td><td>Planning a room decoration project</td></tr>
+              <tr><td>WeChat</td><td>Messaging and calling</td><td>Discussing homework with classmates</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tip"><strong>Remember:</strong><p>All six platforms allow people to connect, but their main features and typical uses are different.</p></div>
+      </section>
+
+      <section class="lesson-section" id="section-3">
+        <div class="section-top">
+          <div class="section-icon">❤️</div>
+          <div><small>Section 03</small><h2>Why Do People Join Online Communities?</h2></div>
+        </div>
+        <p>People join online communities for different reasons. One important reason is that people like to feel connected to others and feel that they belong to a group.</p>
+        <div class="cards">
+          <article class="mini-card purple reason-card">
+            <span class="reason-number">01</span><h4>Belonging</h4>
+            <p><strong>Belonging</strong> means feeling accepted, included and connected to a group. An online community can help people find others who understand or share their interests. This connection may help reduce loneliness.</p>
+            <div class="example"><strong>Example:</strong><p>A student who enjoys chess joins an online chess group, makes friends and feels part of a community.</p></div>
+            <span class="platform-purpose">Key idea: Feeling accepted and connected</span>
+          </article>
+          <article class="mini-card blue reason-card">
+            <span class="reason-number">02</span><h4>Shared Purpose</h4>
+            <p>A <strong>shared purpose</strong> means that members have a common interest, goal or reason for participating. People can have more engaging conversations with others who enjoy the same subject.</p>
+            <div class="example"><strong>Example:</strong><p>Photography lovers discuss cameras, share photographs and exchange techniques in a photography community.</p></div>
+            <span class="platform-purpose">Key idea: Communicating with people who share an interest</span>
+          </article>
+          <article class="mini-card green reason-card">
+            <span class="reason-number">03</span><h4>Increasing Knowledge</h4>
+            <p>Members can <strong>increase their knowledge</strong> by asking questions, learning from experienced people, sharing resources and teaching others what they know.</p>
+            <div class="example"><strong>Example:</strong><p>A beginner programmer joins a coding community, learns from experienced developers and gets help solving problems.</p></div>
+            <span class="platform-purpose">Key idea: Learning and sharing knowledge</span>
+          </article>
+          <article class="mini-card peach reason-card">
+            <span class="reason-number">04</span><h4>Global Connection</h4>
+            <p><strong>Global connection</strong> means communicating and sharing interests with people from different countries and locations. The Internet allows people to take part without being in the same place.</p>
+            <div class="example"><strong>Example:</strong><p>A student in Myanmar joins a Japanese-language community and communicates with learners and speakers from around the world.</p></div>
+            <span class="platform-purpose">Key idea: Connecting with people worldwide</span>
+          </article>
+        </div>
+        <h3>Compare the four reasons</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Reason</th><th>Meaning</th><th>Easy way to remember</th></tr></thead>
+            <tbody>
+              <tr><td>Belonging</td><td>Feeling accepted and connected to a group</td><td>“I want to be part of a group.”</td></tr>
+              <tr><td>Shared purpose</td><td>Communicating with people who have similar interests or goals</td><td>“I want to meet people who like the same things.”</td></tr>
+              <tr><td>Increasing knowledge</td><td>Learning from others and sharing what you know</td><td>“I want to learn and teach.”</td></tr>
+              <tr><td>Global connection</td><td>Communicating with people in different locations around the world</td><td>“I want to connect worldwide.”</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="section-4">
+        <div class="section-top">
+          <div class="section-icon">💰</div>
+          <div><small>Section 04</small><h2>Monetising Online Communities</h2></div>
+        </div>
+        <div class="definition">
+          <div class="callout-title">Key definition</div>
+          <p><strong>Monetisation</strong> means earning money from a product, service, platform or activity.</p>
+        </div>
+        <p>Some individuals and organisations recognise that online communities can create business opportunities. A community with many members who share a particular interest can be valuable to businesses that want to advertise products or services to those people.</p>
+        <p>The owner of an online community platform can earn money in several ways. For example, the owner may receive payments from advertisers, sell permitted customer data, charge members for premium content or receive sponsorship fees.</p>
+        <div class="diagram">
+          <p class="diagram-label">Five ways an online community can generate income</p>
+          <div class="cards three" style="margin:0">
+            <article class="mini-card purple"><h4>🎯 Targeted advertising</h4><p>Display adverts that match members' interests.</p></article>
+            <article class="mini-card blue"><h4>🖱️ Pay-per-click</h4><p>Receive payment when members click adverts.</p></article>
+            <article class="mini-card peach"><h4>🗂️ Selling customer data</h4><p>Sell member data that may legally be shared.</p></article>
+            <article class="mini-card green"><h4>🔒 Paid subscriptions</h4><p>Charge members for premium access.</p></article>
+            <article class="mini-card yellow"><h4>🎙️ Sponsored content</h4><p>Get paid to promote a company in content.</p></article>
+          </div>
+        </div>
+        <div class="example"><strong>Example:</strong><p>A large online community for gaming may attract computer companies, game publishers and equipment suppliers because its members are already interested in gaming products. These businesses may pay the community owner to reach that audience.</p></div>
+      </section>
+
+      <section class="lesson-section" id="section-5">
+        <div class="section-top">
+          <div class="section-icon">📊</div>
+          <div><small>Section 05</small><h2>The Five Monetisation Methods</h2></div>
+        </div>
+
+        <div class="method-panel" id="targeted-advertising">
+          <div class="method-heading"><span class="method-number">01</span><div><h3>Targeted Advertising</h3><span class="tagline">Showing adverts that match the interests of community members</span></div></div>
+          <p><strong>Targeted advertising</strong> is a method where advertisements are selected according to the interests or characteristics of the people in an online community.</p>
+          <p>The platform owner allows advertisements to appear in the community space. Businesses pay the owner to display adverts to members who are likely to be interested in their products or services.</p>
+          <ol class="method-flow">
+            <li>A community is formed around a shared interest.</li>
+            <li>A business wants to reach people in that community.</li>
+            <li>The platform displays an advert relevant to members.</li>
+            <li>Members see products or services related to their interests.</li>
+            <li>The business pays the platform owner for displaying the advert.</li>
+          </ol>
+          <div class="example"><strong>Example:</strong><p>An online community is for video game players. A company that sells gaming laptops pays the platform owner to display adverts for its new laptops in the community. The adverts are relevant because members are interested in gaming equipment.</p></div>
+          <div class="method-key"><strong>Key point:</strong> The advert is selected to match the interests of the audience. The method focuses on <strong>who sees the advert</strong>.</div>
+        </div>
+
+        <div class="method-panel" id="pay-per-click">
+          <div class="method-heading"><span class="method-number">02</span><div><h3>Pay-per-click Advertising</h3><span class="tagline">The advertiser pays each time a member clicks an advert</span></div></div>
+          <p><strong>Pay-per-click (PPC) advertising</strong> is an advertising method where the advertiser pays the online community owner each time a member clicks on the displayed advertisement.</p>
+          <p>The advert appears in the community space. The advertiser is charged for each click, rather than simply for displaying the advert.</p>
+          <ol class="method-flow">
+            <li>A company wants to advertise a product.</li>
+            <li>The community owner displays the advert.</li>
+            <li>A member sees the advertisement.</li>
+            <li>The member clicks on the advert.</li>
+            <li>The advertiser pays the owner for that click.</li>
+          </ol>
+          <div class="example"><strong>Example:</strong><p>A camera company places an advert in a photography community. A member clicks the advert to read about a new camera. The company pays the community owner for that click.</p></div>
+          <div class="method-key"><strong>Key point:</strong> The advertiser pays for <strong>each click</strong> on the advertisement.</div>
+        </div>
+
+        <div class="method-panel" id="selling-data">
+          <div class="method-heading"><span class="method-number">03</span><div><h3>Selling Customer Data</h3><span class="tagline">Earning money by selling permitted information about members</span></div></div>
+          <p><strong>Selling customer data</strong> is a method where the online community owner sells information about members to other companies, provided that the data may legally be shared or sold and the required permissions have been obtained.</p>
+          <p>When a person joins a community, the platform may ask them to agree to terms and conditions. These may explain what information is collected and how it can be used or shared.</p>
+          <ol class="method-flow">
+            <li>A person joins the online community.</li>
+            <li>The platform collects information according to its policies.</li>
+            <li>The owner has permission to share or sell certain data.</li>
+            <li>Another company purchases the permitted data.</li>
+            <li>The company uses it for relevant marketing or other stated purposes.</li>
+          </ol>
+          <div class="example"><strong>Example:</strong><p>An online community is about computers and technology. An IT supplier may buy data that the platform is permitted to sell and use it to send relevant marketing emails about new IT products.</p></div>
+          <div class="warning"><strong>Privacy consideration:</strong><p>Member information can be personal and sensitive. Users should understand what data is collected and how it may be used. Platforms and companies must follow applicable privacy and data protection laws.</p></div>
+          <div class="method-key"><strong>Key point:</strong> The platform owner earns money by selling <strong>permitted member data</strong> to other companies.</div>
+        </div>
+
+        <div class="method-panel" id="paid-subscriptions">
+          <div class="method-heading"><span class="method-number">04</span><div><h3>Paid Subscriptions</h3><span class="tagline">Members pay a fee to access premium content or features</span></div></div>
+          <p><strong>Paid subscriptions</strong> are a method where members pay a regular fee to access certain content or services in an online community.</p>
+          <p>The owner may place some content behind a <strong>paywall</strong>. A paywall is a restriction that prevents users from accessing certain content unless they pay. Some content may remain free, while extra content is available only to paying members.</p>
+          <ol class="method-flow">
+            <li>A person joins the online community.</li>
+            <li>Some basic content is available for free.</li>
+            <li>Extra content is placed behind a paywall.</li>
+            <li>The member pays a subscription fee.</li>
+            <li>The member receives access to premium content or features.</li>
+          </ol>
+          <div class="example"><strong>Example:</strong><p>A fitness and nutrition community allows free members to watch a limited number of workout videos and view a few recipes. Members who pay a subscription can access more videos, meal plans, additional recipes and a members-only discussion area.</p></div>
+          <div class="method-key"><strong>Key point:</strong> Members pay a subscription fee for <strong>premium or additional access</strong>.</div>
+        </div>
+
+        <div class="method-panel" id="sponsored-content">
+          <div class="method-heading"><span class="method-number">05</span><div><h3>Sponsored Content</h3><span class="tagline">A company pays to have its brand or products promoted in content</span></div></div>
+          <p><strong>Sponsored content</strong> is content that is financially supported by a company in exchange for promoting or mentioning that company's products, services or brand.</p>
+          <p>The sponsoring company pays the online community owner or content creator a sponsorship fee. The company receives publicity, while the owner receives money.</p>
+          <ol class="method-flow">
+            <li>The owner creates content for the community.</li>
+            <li>A company agrees to sponsor the content.</li>
+            <li>The company pays a sponsorship fee.</li>
+            <li>The owner mentions or promotes the company in the content.</li>
+            <li>The company receives publicity among community members.</li>
+          </ol>
+          <div class="example"><strong>Example:</strong><p>A technology podcast is sponsored by a computer company. At the beginning of an episode, the presenter says that the episode is sponsored by the company and mentions its latest laptops. The company pays the podcast owner a sponsorship fee.</p></div>
+          <div class="method-key"><strong>Key point:</strong> A company pays a sponsorship fee to have its products or services <strong>promoted within content</strong>.</div>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="section-6">
+        <div class="section-top">
+          <div class="section-icon">⚖️</div>
+          <div><small>Section 06</small><h2>Comparing the Five Monetisation Methods</h2></div>
+        </div>
+        <p>These five methods can all generate income, but they work in different ways. Pay attention to <strong>who pays</strong> and <strong>what the payment is for</strong>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Method</th><th>How the owner earns money</th><th>What the payment is for</th></tr></thead>
+            <tbody>
+              <tr><td>Targeted advertising</td><td>Receives a fee for displaying relevant adverts.</td><td>Showing adverts to an audience with particular interests.</td></tr>
+              <tr><td>Pay-per-click advertising</td><td>Receives payment each time a member clicks an advert.</td><td>Each click on the advertisement.</td></tr>
+              <tr><td>Selling customer data</td><td>Receives money by selling permitted member data.</td><td>Information that can legally be shared or sold.</td></tr>
+              <tr><td>Paid subscriptions</td><td>Receives subscription fees from members.</td><td>Access to premium content or features.</td></tr>
+              <tr><td>Sponsored content</td><td>Receives a sponsorship fee from a company.</td><td>Promotion or mention of a company in content.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Important differences</h3>
+        <div class="comparison">
+          <article class="mini-card purple">
+            <h4>🎯 Targeted vs Pay-per-click</h4>
+            <p><strong>Targeted advertising</strong> is about selecting an advert for the right audience.</p>
+            <p><strong>Pay-per-click</strong> is about charging the advertiser when someone clicks the advert.</p>
+            <p class="small-note">An advert can be both targeted and pay-per-click. These terms describe different parts of the advertising process.</p>
+          </article>
+          <article class="mini-card blue">
+            <h4>🔒 Paid subscriptions vs Sponsored content</h4>
+            <p><strong>Paid subscriptions:</strong> Members pay the platform owner for premium access.</p>
+            <p><strong>Sponsored content:</strong> A company pays the owner to promote its products or services.</p>
+          </article>
+        </div>
+        <div class="tip"><strong>Exam reminder:</strong><p>Do not confuse the payment source. For paid subscriptions, the <strong>members pay</strong>. For sponsored content, the <strong>company pays</strong>. For pay-per-click advertising, the advertiser pays when a member <strong>clicks</strong>.</p></div>
+      </section>
+
+      <section class="lesson-section" id="section-7">
+        <div class="section-top">
+          <div class="section-icon">📝</div>
+          <div><small>Section 07</small><h2>Applying Online Communities to Exam Questions</h2></div>
+        </div>
+        <div class="warning"><strong>Important exam tip:</strong><p>Discussion-level questions about online communities often provide a particular situation or context. Make sure that every point you make is related to that context. Do not leave your answer as a list of general statements.</p></div>
+        <h3>Example examination question</h3>
+        <div class="activity-header">
+          <strong>Question</strong>
+          <p>A company creates an online community for people who are interested in fitness and nutrition. Discuss how the company could monetise this online community.</p>
+        </div>
+        <h3>How to apply each method to the situation</h3>
+        <div class="context-answer">
+          <h4>1. Targeted advertising</h4>
+          <p>The company could display advertisements for fitness equipment, sports clothing and nutrition products because members of the community are interested in fitness and nutrition. Businesses selling these products may pay the company to display their adverts.</p>
+        </div>
+        <div class="context-answer">
+          <h4>2. Pay-per-click advertising</h4>
+          <p>The community could display adverts for gym equipment or fitness products. Whenever a member clicks on an advert, the advertiser would pay the community owner a fee.</p>
+        </div>
+        <div class="context-answer">
+          <h4>3. Selling customer data</h4>
+          <p>With appropriate permission and in compliance with data protection requirements, the company could sell permitted member data to fitness equipment suppliers. These businesses could use the data to market their products to potential customers.</p>
+        </div>
+        <div class="context-answer">
+          <h4>4. Paid subscriptions</h4>
+          <p>The company could provide basic fitness videos and recipes for free. Members who pay a subscription fee could access additional workout videos, detailed meal plans and a members-only discussion area.</p>
+        </div>
+        <div class="context-answer">
+          <h4>5. Sponsored content</h4>
+          <p>A sports clothing company could pay the community owner to sponsor fitness videos or articles. The owner could promote the company's sports clothing within the content.</p>
+        </div>
+        <h3>Why is this a stronger answer?</h3>
+        <p>A weak answer might only list the five monetisation methods. A stronger answer explains each method and applies it directly to the fitness and nutrition community.</p>
+        <div class="definition">
+          <div class="callout-title">A useful answering structure</div>
+          <ol>
+            <li><strong>Name the point:</strong> Identify the relevant reason or monetisation method.</li>
+            <li><strong>Explain it:</strong> Describe how the method works.</li>
+            <li><strong>Apply it to the context:</strong> Use an example related to the situation in the question.</li>
+            <li><strong>Explain the result:</strong> State how it benefits the owner, members or business.</li>
+          </ol>
+        </div>
+        <h3>Other examples of applying the topic</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Community</th><th>Possible reason for joining</th><th>Possible monetisation method</th></tr></thead>
+            <tbody>
+              <tr><td>Gaming community</td><td>Belonging, shared purpose and increasing knowledge</td><td>Targeted adverts for games and gaming equipment</td></tr>
+              <tr><td>Photography community</td><td>Shared purpose and increasing knowledge</td><td>Pay-per-click adverts for cameras</td></tr>
+              <tr><td>Fitness community</td><td>Increasing knowledge and global connection</td><td>Paid subscriptions for workout plans</td></tr>
+              <tr><td>Cooking community</td><td>Shared purpose and belonging</td><td>Sponsored content from food companies</td></tr>
+              <tr><td>Programming community</td><td>Increasing knowledge and global connection</td><td>Targeted advertising for software and IT products</td></tr>
+              <tr><td>Travel community</td><td>Global connection and shared purpose</td><td>Sponsored travel content and targeted hotel adverts</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tip"><strong>Most important point:</strong><p>Understand what each term means and be able to explain it using the specific community, audience, product or business mentioned in the question.</p></div>
+      </section>
+
+      <nav class="lesson-navigation" aria-label="Lesson navigation">
+        <a href="topic-03-04.html">⬅️ Topic 3.4</a>
+        <a href="topic-03.html">Topic 3 Dashboard</a>
+        <a href="topic-03-06.html">Topic 3.6 ➡️</a>
+      </nav>
+      <footer class="page-footer">
+        <strong>Tr.Sun Education</strong>
+        <p>Created by <strong>Tr. Sun</strong></p>
+      </footer>
+    </div>
+  </main>
+  <button class="to-top" type="button" id="toTop" aria-label="Back to top" title="Back to top">↑</button>
+  <script>
     (() => {
       'use strict';
       const body = document.body;
@@ -1310,7 +1690,8 @@
       const sidebar = document.getElementById('sidebar');
       const progress = document.getElementById('readingProgress');
       const toTop = document.getElementById('toTop');
-      const links = [...document.querySelectorAll('.side-nav a')];
+      const pageLinks = [...document.querySelectorAll('#pageNav a')];
+      const sidebarLinks = [...sidebar.querySelectorAll('a')];
       const sections = [...document.querySelectorAll('.lesson-section')];
       let lastFocus = null;
       function setMenu(open) {
@@ -1329,7 +1710,7 @@
       document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && body.classList.contains('menu-open')) setMenu(false);
       });
-      links.forEach(link => link.addEventListener('click', () => {
+      sidebarLinks.forEach(link => link.addEventListener('click', () => {
         if (body.classList.contains('menu-open')) setMenu(false);
       }));
       window.addEventListener('resize', () => {
@@ -1346,7 +1727,7 @@
         for (const section of sections) {
           if (section.getBoundingClientRect().top <= threshold) current = section.id;
         }
-        links.forEach(link => {
+        pageLinks.forEach(link => {
           const active = link.hash === '#' + current;
           link.classList.toggle('active', active);
           if (active) link.setAttribute('aria-current', 'location');
