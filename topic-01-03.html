@@ -1,1368 +1,2332 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="#111827" name="theme-color"/>
-<meta content="Topic 1.3: User Interfaces. Empty lesson template for Edexcel IAL IT AS Level Unit 1." name="description"/>
-<title>Topic 1.3 – User Interfaces | Tr.Sun Education</title>
-<style>
-    :root {
-      --navy: #111827;
-      --navy-soft: #1d293b;
-      --purple: #6d4ed6;
-      --purple-deep: #4934b5;
-      --pink: #ad72ed;
-      --ink: #1e293b;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --page: #f4f6fb;
-      --white: #fff;
-      --radius: 20px;
-      --sidebar-width: 282px;
-      --shadow: 0 8px 30px rgba(31, 41, 55, .055);
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 28px
-    }
-
-    body {
-      margin: 0;
-      background: var(--page);
-      color: var(--ink);
-      font: 16px/1.75 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
-    }
-
-    a {
-      color: #5f40c7
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 3px solid #c5b6ff;
-      outline-offset: 3px
-    }
-
-    button {
-      font: inherit;
-      cursor: pointer
-    }
-
-    .reading-progress {
-      position: fixed;
-      inset: 0 auto auto 0;
-      height: 4px;
-      width: 0;
-      background: linear-gradient(90deg, #a78bfa, #ec8bd3);
-      z-index: 200;
-      transition: width .1s
-    }
-
-    .sidebar {
-      position: fixed;
-      z-index: 100;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      width: var(--sidebar-width);
-      background: var(--navy);
-      color: #d7def0;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 4px 0 18px rgba(15, 23, 42, .10)
-    }
-
-    .brand {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      padding: 26px 21px 23px;
-      text-decoration: none;
-      color: white;
-      border-bottom: 1px solid rgba(255, 255, 255, .08)
-    }
-
-    .brand-logo {
-      width: 47px;
-      height: 47px;
-      flex: none;
-      display: grid;
-      place-items: center;
-      border-radius: 13px;
-      background: linear-gradient(140deg, #7356dc, #b976f0);
-      box-shadow: 0 7px 22px rgba(136, 93, 238, .22)
-    }
-
-    .brand-title {
-      display: block;
-      font-size: 17px;
-      letter-spacing: -.35px;
-      font-weight: 800;
-      line-height: 1.25
-    }
-
-    .brand-tagline {
-      display: block;
-      margin-top: 3px;
-      color: #bdc6dd;
-      font-size: 11px;
-      letter-spacing: .2px
-    }
-
-    .sidebar-scroll {
-      padding: 23px 14px 19px;
-      overflow-y: auto;
-      flex: 1;
-      scrollbar-color: #475569 transparent;
-      scrollbar-width: thin
-    }
-
-    .sidebar-label {
-      padding: 0 10px;
-      font-size: 11px;
-      color: #93a5c3;
-      font-weight: 800;
-      letter-spacing: 1.25px;
-      text-transform: uppercase;
-      margin: 0 0 11px
-    }
-
-    .current-lesson {
-      border: 1px solid rgba(178, 152, 255, .25);
-      background: linear-gradient(125deg, rgba(127, 87, 226, .24), rgba(80, 66, 160, .13));
-      padding: 14px 15px;
-      border-radius: 14px;
-      margin: 0 3px 26px
-    }
-
-    .current-lesson .eyebrow {
-      font-size: 11px;
-      color: #cfbbff;
-      font-weight: 800;
-      letter-spacing: .6px;
-      text-transform: uppercase
-    }
-
-    .current-lesson strong {
-      display: block;
-      color: white;
-      font-size: 15px;
-      line-height: 1.4;
-      margin-top: 4px
-    }
-
-    .current-lesson span:last-child {
-      display: block;
-      font-size: 11px;
-      color: #bbc5dd;
-      margin-top: 5px
-    }
-
-    .side-nav {
-      list-style: none;
-      padding: 0;
-      margin: 0
-    }
-
-    .side-nav a {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: #c4cedf;
-      font-size: 12.5px;
-      font-weight: 600;
-      line-height: 1.4;
-      border-radius: 10px;
-      padding: 11px 10px;
-      margin: 3px 0;
-      transition: background .2s, color .2s
-    }
-
-    .side-nav a:hover {
-      background: rgba(255, 255, 255, .07);
-      color: white
-    }
-
-    .side-nav a.active {
-      background: linear-gradient(90deg, rgba(147, 103, 241, .27), rgba(147, 103, 241, .10));
-      color: white;
-      box-shadow: inset 3px 0 #b79aff
-    }
-
-    .nav-num {
-      flex: none;
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      display: grid;
-      place-items: center;
-      background: rgba(255, 255, 255, .07);
-      font-weight: 800;
-      font-size: 11px;
-      color: #becaef
-    }
-
-    .side-nav a.active .nav-num {
-      background: #a78bfa;
-      color: #1e1744
-    }
-
-    .sidebar-foot {
-      border-top: 1px solid rgba(255, 255, 255, .08);
-      padding: 16px 20px 21px;
-      font-size: 11px;
-      line-height: 1.8;
-      color: #aab8cf
-    }
-
-    .sidebar-foot strong {
-      color: #ecedfb
-    }
-
-    .main {
-      margin-left: var(--sidebar-width);
-      min-width: 0;
-      padding: 30px clamp(20px, 4.6vw, 66px) 70px
-    }
-
-    .content {
-      max-width: 1120px;
-      margin: 0 auto
-    }
-
-    .breadcrumbs {
-      font-size: 12.5px;
-      color: #6c7990;
-      font-weight: 600;
-      margin: 2px 0 20px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap
-    }
-
-    .breadcrumbs a {
-      text-decoration: none;
-      color: #6253a7
-    }
-
-    .breadcrumbs .sep {
-      color: #afb6c6
-    }
-
-    .hero {
-      color: white;
-      background: linear-gradient(112deg, #4934b5 0%, #7451d2 52%, #ad72ed 100%);
-      position: relative;
-      overflow: hidden;
-      border-radius: 24px;
-      padding: clamp(28px, 4.2vw, 54px);
-      box-shadow: 0 16px 35px rgba(82, 58, 187, .17);
-      margin-bottom: 27px
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      width: 310px;
-      height: 310px;
-      border: 2px solid rgba(255, 255, 255, .13);
-      border-radius: 50%;
-      right: -85px;
-      top: -150px
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      width: 235px;
-      height: 235px;
-      background: rgba(255, 255, 255, .055);
-      border-radius: 50%;
-      right: 50px;
-      bottom: -170px
-    }
-
-    .hero>* {
-      position: relative;
-      z-index: 1
-    }
-
-    .badges {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 17px
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11.5px;
-      font-weight: 750;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, .18);
-      border: 1px solid rgba(255, 255, 255, .22)
-    }
-
-    .hero h1 {
-      font-size: clamp(30px, 4.3vw, 53px);
-      line-height: 1.15;
-      letter-spacing: -1.5px;
-      margin: 0 0 16px;
-      color: white
-    }
-
-    .hero p {
-      font-size: clamp(14px, 1.65vw, 17px);
-      max-width: 780px;
-      color: #f4eefe;
-      margin: 0;
-      line-height: 1.8
-    }
-
-    .hero-meta {
-      margin-top: 23px;
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-      color: #f5ebff
-    }
-
-    .hero-meta span {
-      display: inline-flex;
-      gap: 6px;
-      align-items: center
-    }
-
-    .notice-intro {
-      background: white;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 21px 25px;
-      margin-bottom: 27px;
-      box-shadow: var(--shadow)
-    }
-
-    .notice-intro strong {
-      color: #4b379a
-    }
-
-    .lesson-section {
-      background: white;
-      border: 1px solid #e8eaf0;
-      border-radius: var(--radius);
-      padding: clamp(22px, 3.4vw, 39px);
-      margin: 0 0 28px;
-      box-shadow: var(--shadow);
-      scroll-margin-top: 25px
-    }
-
-    .section-top {
-      display: flex;
-      gap: 15px;
-      align-items: flex-start;
-      padding-bottom: 17px;
-      border-bottom: 1px solid #e9edf5;
-      margin-bottom: 23px
-    }
-
-    .section-icon {
-      height: 50px;
-      width: 50px;
-      border-radius: 15px;
-      background: linear-gradient(145deg, #ebe6ff, #f5e9ff);
-      display: grid;
-      place-items: center;
-      font-size: 24px;
-      flex: none
-    }
-
-    .section-top small {
-      display: block;
-      color: #7e62bd;
-      font-size: 11px;
-      letter-spacing: 1.1px;
-      text-transform: uppercase;
-      font-weight: 800;
-      margin: 1px 0 2px
-    }
-
-    h2 {
-      color: #17243c;
-      line-height: 1.3;
-      font-size: clamp(22px, 2.5vw, 29px);
-      margin: 0;
-      letter-spacing: -.65px
-    }
-
-    h3 {
-      font-size: 19px;
-      line-height: 1.4;
-      margin: 27px 0 10px;
-      color: #31256e;
-      letter-spacing: -.25px
-    }
-
-    h4 {
-      font-size: 16px;
-      line-height: 1.45;
-      margin: 19px 0 8px;
-      color: #243451
-    }
-
-    p {
-      margin: 11px 0 16px
-    }
-
-    ul,
-    ol {
-      padding-left: 23px;
-      margin: 12px 0 20px
-    }
-
-    li {
-      padding-left: 3px;
-      margin: 5px 0
-    }
-
-    li::marker {
-      color: #8b5bd8;
-      font-weight: 700
-    }
-
-    strong {
-      font-weight: 750
-    }
-
-    em {
-      color: #475569
-    }
-
-    .definition {
-      margin: 19px 0;
-      background: #f3efff;
-      border: 1px solid #e4d8ff;
-      border-left: 5px solid #8a62e7;
-      border-radius: 12px;
-      padding: 17px 20px
-    }
-
-    .definition .callout-title {
-      color: #6240ae;
-      font-size: 12px;
-      font-weight: 850;
-      text-transform: uppercase;
-      letter-spacing: .7px;
-      margin-bottom: 5px
-    }
-
-    .definition p,
-    .tip p,
-    .warning p,
-    .example p {
-      margin: 5px 0 0
-    }
-
-    .tip {
-      background: #eafaf1;
-      border: 1px solid #bdebd1;
-      border-left: 5px solid #25aa6a;
-      padding: 16px 19px;
-      border-radius: 12px;
-      margin: 19px 0
-    }
-
-    .tip strong {
-      color: #11653e
-    }
-
-    .warning {
-      background: #fff8e6;
-      border: 1px solid #f5df9e;
-      border-left: 5px solid #e8ad2b;
-      padding: 16px 19px;
-      border-radius: 12px;
-      margin: 20px 0
-    }
-
-    .warning strong {
-      color: #94600c
-    }
-
-    .example {
-      background: #f0fafb;
-      border: 1px solid #c9e9ed;
-      padding: 18px 20px;
-      border-radius: 13px;
-      margin: 19px 0
-    }
-
-    .example strong {
-      color: #146474
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin: 20px 0
-    }
-
-    .cards.three {
-      grid-template-columns: repeat(3, minmax(0, 1fr))
-    }
-
-    .mini-card {
-      border: 1px solid #e2e8f0;
-      padding: 18px;
-      border-radius: 15px;
-      background: #f8fafc
-    }
-
-    .mini-card h4 {
-      margin: 0 0 7px;
-      color: #2b285f;
-      display: flex;
-      align-items: center;
-      gap: 8px
-    }
-
-    .mini-card p {
-      margin: 0;
-      font-size: 13.5px;
-      line-height: 1.7;
-      color: #475569
-    }
-
-    .mini-card.purple {
-      background: #f6f1ff;
-      border-color: #e7d7ff
-    }
-
-    .mini-card.blue {
-      background: #eef6ff;
-      border-color: #d1e5ff
-    }
-
-    .mini-card.green {
-      background: #ecfbf3;
-      border-color: #c9efd9
-    }
-
-    .mini-card.peach {
-      background: #fff3ed;
-      border-color: #ffddc8
-    }
-
-    .mini-card.yellow {
-      background: #fffbed;
-      border-color: #fae9b7
-    }
-
-    .mini-card.cyan {
-      background: #edfbfc;
-      border-color: #c6edf2
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid #e5eaf3;
-      border-radius: 13px;
-      margin: 17px 0 22px
-    }
-
-    table {
-      border-collapse: collapse;
-      width: 100%;
-      min-width: 555px;
-      font-size: 13.5px;
-      line-height: 1.55
-    }
-
-    thead {
-      background: #ede9ff;
-      color: #483498
-    }
-
-    th {
-      text-align: left;
-      padding: 13px 15px;
-      font-size: 12.5px;
-      font-weight: 800
-    }
-
-    td {
-      padding: 12px 15px;
-      vertical-align: top;
-      border-top: 1px solid #e7ebf4
-    }
-
-    tbody tr:nth-child(even) {
-      background: #fafbff
-    }
-
-    td:first-child {
-      font-weight: 650;
-      color: #30435a
-    }
-
-    .rule {
-      background: #162238;
-      color: #e9edff;
-      padding: 19px 23px;
-      border-radius: 13px;
-      overflow: auto;
-      font: 13px/1.9 ui-monospace, SFMono-Regular, Consolas, monospace;
-      white-space: pre-wrap;
-      margin: 14px 0
-    }
-
-    .rule .purple-text {
-      color: #c5a5ff
-    }
-
-    .rule .green-text {
-      color: #93e0b1
-    }
-
-    .diagram {
-      background: #fbfcff;
-      border: 1px solid #e1e5f0;
-      border-radius: 17px;
-      padding: 22px;
-      margin: 22px 0;
-      text-align: center
-    }
-
-    .diagram-label {
-      font-size: 12px;
-      letter-spacing: .6px;
-      text-transform: uppercase;
-      font-weight: 850;
-      color: #7a68aa;
-      margin: 0 0 16px
-    }
-
-    .flow-vertical {
-      display: grid;
-      justify-items: center;
-      gap: 7px
-    }
-
-    .flow-node {
-      padding: 12px 19px;
-      border-radius: 11px;
-      border: 1px solid #d5d9e9;
-      background: #fff;
-      max-width: 100%;
-      min-width: 210px;
-      font-size: 13.5px;
-      line-height: 1.45;
-      text-align: center;
-      font-weight: 700
-    }
-
-    .flow-node small {
-      display: block;
-      color: #64748b;
-      font-weight: 500;
-      font-size: 11.5px;
-      margin-top: 3px
-    }
-
-    .flow-node.purple {
-      background: #f0eaff;
-      border-color: #d6c5ff;
-      color: #5235ab
-    }
-
-    .flow-node.blue {
-      background: #eaf3ff;
-      border-color: #c8dffc;
-      color: #245da4
-    }
-
-    .flow-node.green {
-      background: #e9f9ef;
-      border-color: #b9e8ca;
-      color: #126b3e
-    }
-
-    .flow-node.yellow {
-      background: #fff8e5;
-      border-color: #f5df9e;
-      color: #97620a
-    }
-
-    .down-arrow {
-      font-size: 22px;
-      line-height: 1;
-      color: #9183b4
-    }
-
-    .flow-split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
-      width: 100%;
-      max-width: 600px
-    }
-
-    .flow-split .branch {
-      border-radius: 12px;
-      padding: 13px;
-      border: 1px solid #e0e8ee;
-      text-align: center
-    }
-
-    .flow-split .branch.yes {
-      background: #ecfbf3;
-      border-color: #b9e8ca
-    }
-
-    .flow-split .branch.no {
-      background: #fff0ef;
-      border-color: #f3c6c1
-    }
-
-    .branch .answer {
-      font-weight: 900;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      display: block;
-      margin: 0 0 4px
-    }
-
-    .branch p {
-      font-size: 12.5px;
-      margin: 5px 0
-    }
-
-    .schema {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 15px;
-      align-items: center;
-      max-width: 700px;
-      margin: 0 auto
-    }
-
-    .schema-mid {
-      grid-column: 1/-1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px
-    }
-
-    .schema .flow-node {
-      min-width: 0;
-      width: 100%
-    }
-
-    .schema .join {
-      grid-column: 1/-1;
-      display: grid;
-      justify-items: center;
-      gap: 7px
-    }
-
-    .dfd-figure {
-      overflow: auto;
-      background: #fff;
-      border: 1px solid #e1e5ee;
-      border-radius: 16px;
-      margin: 22px 0;
-      padding: 14px
-    }
-
-    .dfd-figure svg {
-      display: block;
-      min-width: 650px;
-      width: 100%;
-      height: auto
-    }
-
-    .dfd-legend {
-      display: flex;
-      gap: 15px;
-      flex-wrap: wrap;
-      font-size: 12px;
-      color: #6b7280;
-      margin: 10px 4px 5px
-    }
-
-    .dfd-legend span {
-      display: flex;
-      align-items: center;
-      gap: 6px
-    }
-
-    .swatch {
-      width: 13px;
-      height: 13px;
-      border-radius: 3px;
-      border: 1px solid #999
-    }
-
-    .steps {
-      list-style: none;
-      counter-reset: steps;
-      padding: 0;
-      display: grid;
-      gap: 12px;
-      margin: 18px 0
-    }
-
-    .steps li {
-      counter-increment: steps;
-      position: relative;
-      margin: 0;
-      padding: 14px 15px 14px 60px;
-      background: #f8f9fd;
-      border: 1px solid #e9ecf4;
-      border-radius: 12px;
-      min-height: 58px
-    }
-
-    .steps li::before {
-      content: counter(steps);
-      position: absolute;
-      left: 15px;
-      top: 15px;
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      color: white;
-      background: #7852d8;
-      display: grid;
-      place-items: center;
-      font-size: 13px;
-      font-weight: 800
-    }
-
-    .steps li strong {
-      display: block;
-      color: #293757
-    }
-
-    .steps li span {
-      font-size: 13.5px;
-      color: #5d697a
-    }
-
-    .comparison {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
-      margin: 15px 0
-    }
-
-    .comparison>.mini-card {
-      height: 100%
-    }
-
-    .activity-header {
-      background: linear-gradient(100deg, #44309d, #845fe0);
-      padding: 21px 24px;
-      border-radius: 15px;
-      color: white;
-      margin: 18px 0 24px
-    }
-
-    .activity-header strong {
-      font-size: 19px
-    }
-
-    .activity-header p {
-      color: #efeaff;
-      margin: 6px 0 0;
-      font-size: 14px
-    }
-
-    .subdivider {
-      border: 0;
-      border-top: 1px solid #e7eaf2;
-      margin: 30px 0
-    }
-
-    .bottom-nav {
-      display: flex;
-      gap: 14px;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      margin: 35px 0 15px
-    }
-
-    .bottom-nav a {
-      background: white;
-      padding: 13px 18px;
-      border-radius: 12px;
-      text-decoration: none;
-      border: 1px solid #e2e8f0;
-      font-weight: 750;
-      font-size: 13px
-    }
-
-    .bottom-nav a:hover {
-      border-color: #ab93e9;
-      background: #f8f5ff
-    }
-
-    .page-foot {
-      text-align: center;
-      color: #8490a3;
-      font-size: 12px;
-      margin-top: 35px
-    }
-
-    .mobile-header {
-      display: none
-    }
-
-    .overlay {
-      display: none
-    }
-
-    .to-top {
-      position: fixed;
-      right: 24px;
-      bottom: 22px;
-      background: #704acf;
-      color: white;
-      border: 0;
-      width: 45px;
-      height: 45px;
-      border-radius: 14px;
-      box-shadow: 0 7px 22px rgba(80, 52, 180, .3);
-      font-size: 21px;
-      z-index: 40;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(9px);
-      transition: .2s
-    }
-
-    .to-top.visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0)
-    }
-
-    @media (max-width:1120px) {
-      .cards.three {
-        grid-template-columns: repeat(2, minmax(0, 1fr))
-      }
-    }
-
-    @media (max-width:900px) {
-      .sidebar {
-        transform: translateX(-100%);
-        transition: transform .25s ease;
-        top: 0;
-        z-index: 120
-      }
-
-      body.menu-open .sidebar {
-        transform: translateX(0)
-      }
-
-      .overlay {
-        display: block;
-        position: fixed;
-        inset: 0;
-        background: rgba(10, 17, 31, .58);
-        z-index: 110;
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity .25s, visibility .25s
-      }
-
-      body.menu-open .overlay {
-        opacity: 1;
-        visibility: visible
-      }
-
-      body.menu-open {
-        overflow: hidden
-      }
-
-      .mobile-header {
-        position: sticky;
-        top: 0;
-        z-index: 80;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        min-height: 61px;
-        padding: 9px 18px;
-        background: #111827;
-        color: white;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, .12)
-      }
-
-      .menu-toggle {
-        width: 42px;
-        height: 42px;
-        background: rgba(255, 255, 255, .09);
-        border: 1px solid rgba(255, 255, 255, .1);
-        color: white;
-        border-radius: 10px;
-        display: grid;
-        place-items: center;
-        font-size: 23px
-      }
-
-      .mobile-brand {
-        font-size: 15px;
-        font-weight: 800
-      }
-
-      .mobile-brand span {
-        display: block;
-        font-size: 10px;
-        font-weight: 500;
-        color: #b4bdd1;
-        line-height: 1.3
-      }
-
-      .main {
-        margin-left: 0;
-        padding: 22px 20px 60px
-      }
-
-      html {
-        scroll-padding-top: 80px
-      }
-
-      .lesson-section {
-        scroll-margin-top: 80px
-      }
-    }
-
-    @media (max-width:620px) {
-      body {
-        font-size: 14px;
-        line-height: 1.76
-      }
-
-      .main {
-        padding: 17px 12px 50px
-      }
-
-      .hero {
-        padding: 26px 21px;
-        border-radius: 18px
-      }
-
-      .hero h1 {
-        letter-spacing: -.75px;
-        font-size: 33px
-      }
-
-      .lesson-section {
-        padding: 22px 17px;
-        border-radius: 17px;
-        margin-bottom: 17px
-      }
-
-      .section-top {
-        gap: 12px
-      }
-
-      .section-icon {
-        width: 42px;
-        height: 42px;
-        font-size: 21px;
-        border-radius: 12px
-      }
-
-      h2 {
-        font-size: 21px
-      }
-
-      h3 {
-        font-size: 17px
-      }
-
-      .cards,
-      .cards.three,
-      .comparison {
-        grid-template-columns: 1fr
-      }
-
-      .notice-intro {
-        padding: 17px 19px
-      }
-
-      .flow-split {
-        gap: 7px
-      }
-
-      .flow-split .branch {
-        padding: 9px 7px
-      }
-
-      .flow-node {
-        min-width: 0
-      }
-
-      .diagram {
-        padding: 14px 10px
-      }
-
-      .schema {
-        gap: 8px
-      }
-
-      .hero-meta {
-        gap: 8px
-      }
-
-      .breadcrumbs {
-        font-size: 11px
-      }
-
-      .bottom-nav {
-        flex-direction: column
-      }
-
-      .bottom-nav a {
-        text-align: center
-      }
-
-      .to-top {
-        right: 13px;
-        bottom: 15px;
-        width: 42px;
-        height: 42px
-      }
-    }
-
-    @media (prefers-reduced-motion:reduce) {
-      html {
-        scroll-behavior: auto
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111827" />
+    <meta
+      name="description"
+      content="Tr.Sun Education – Digital Devices: User Interfaces. Understand how people interact with digital devices and explore common interface types."
+    />
+    <title>Topic 01-03 – User Interfaces | Tr.Sun Education</title>
+    <style>
+      :root {
+        --navy: #111827;
+        --navy-soft: #1d293b;
+        --purple: #6d4ed6;
+        --purple-deep: #4934b5;
+        --pink: #ad72ed;
+        --ink: #1e293b;
+        --muted: #64748b;
+        --line: #e2e8f0;
+        --page: #f4f6fb;
+        --white: #fff;
+        --radius: 20px;
+        --sidebar-width: 282px;
+        --shadow: 0 8px 30px rgba(31, 41, 55, 0.055);
       }
 
       *,
       *::before,
       *::after {
-        transition: none !important
-      }
-    }
-
-    @media print {
-
-      .sidebar,
-      .mobile-header,
-      .overlay,
-      .reading-progress,
-      .to-top,
-      .bottom-nav {
-        display: none !important
+        box-sizing: border-box;
       }
 
-      .main {
-        margin: 0;
-        padding: 0
-      }
-
-      .hero {
-        box-shadow: none
-      }
-
-      .lesson-section {
-        break-inside: avoid;
-        box-shadow: none
-      }
-
-      .table-wrap {
-        overflow: visible
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 28px;
       }
 
       body {
-        background: white
+        margin: 0;
+        background: var(--page);
+        color: var(--ink);
+        font:
+          16px/1.75 system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
       }
 
       a {
-        color: inherit
+        color: #5f40c7;
       }
-    }
 
-    .lesson-navigation {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 24px 0 10px;
-    }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #c5b6ff;
+        outline-offset: 3px;
+      }
 
-    .lesson-navigation a {
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 18px;
-      border-radius: 11px;
-      font-size: 13px;
-      font-weight: 750;
-      color: #5a38c3;
-      background: #f2edff;
-      border: 1px solid #e0d4ff;
-    }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
 
-    .lesson-navigation a:hover {
-      background: #e8deff;
-    }
+      .reading-progress {
+        position: fixed;
+        inset: 0 auto auto 0;
+        height: 4px;
+        width: 0;
+        background: linear-gradient(90deg, #a78bfa, #ec8bd3);
+        z-index: 200;
+        transition: width 0.1s;
+      }
 
-    .page-footer {
-      padding: 25px 15px;
-      text-align: center;
-      color: #8995aa;
-      font-size: 12px;
-    }
+      .sidebar {
+        position: fixed;
+        z-index: 100;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: var(--sidebar-width);
+        background: var(--navy);
+        color: #d7def0;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 4px 0 18px rgba(15, 23, 42, 0.1);
+      }
 
-    .page-footer p {
-      margin: 4px;
-    }
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 26px 21px 23px;
+        text-decoration: none;
+        color: white;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
 
-  
-    /* Empty lesson placeholder; design retained from the approved Tr.Sun Education lesson template. */
-    .placeholder { text-align:center; padding:clamp(30px,6vw,75px) 15px; border:2px dashed #ddd5f2; border-radius:16px; background:#faf9ff; }
-    .placeholder-symbol {display:grid;place-items:center; width:80px;height:80px;margin:0 auto 14px; border-radius:23px; background:#eee7ff; font-size:37px;}
-    .placeholder h3 {margin:4px 0 6px; color:#4934b5; font-size:clamp(21px,3vw,27px);}
-    .placeholder p {color:#64748b; max-width:530px; margin:0 auto; font-size:14px;}
-    .lesson-navigation a.dashboard-link {background:#4934b5; color:white; border-color:#4934b5;}
-    .lesson-navigation a.dashboard-link:hover {background:#34218c;}
-    .edit-anchor {min-height:14px;}
-  </style>
-</head>
-<body>
-<div aria-label="Reading progress" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="reading-progress" id="readingProgress" role="progressbar"></div>
-<header class="mobile-header">
-<button aria-controls="sidebar" aria-expanded="false" aria-label="Open lesson navigation" class="menu-toggle" id="menuToggle" type="button">☰</button>
-<div class="mobile-brand">Tr.Sun Education<span>Learn · Explore · Achieve</span></div>
-</header>
-<div aria-hidden="true" class="overlay" id="overlay"></div>
-<aside aria-label="Lesson navigation" class="sidebar" id="sidebar">
-<a aria-label="Tr.Sun Education Topic 1 dashboard" class="brand" href="topic-01.html">
-<div aria-hidden="true" class="brand-logo"><svg aria-hidden="true" fill="none" height="33" viewbox="0 0 40 40" width="33" xmlns="http://www.w3.org/2000/svg"><path d="M4 15.5 20 8l16 7.5L20 23 4 15.5Z" stroke="white" stroke-linejoin="round" stroke-width="2.4"></path><path d="M11 19.5V26c5.3 4.3 12.7 4.3 18 0v-6.5" stroke="white" stroke-linecap="round" stroke-width="2.4"></path><path d="M35.5 17v11" stroke="white" stroke-linecap="round" stroke-width="2.4"></path><circle cx="35.5" cy="30" fill="white" r="2"></circle></svg></div>
-<div><span class="brand-title">Tr.Sun Education</span><span class="brand-tagline">Learn · Explore · Achieve</span></div>
-</a>
-<div class="sidebar-scroll">
-<p class="sidebar-label">Current lesson</p>
-<div class="current-lesson"><span class="eyebrow">Topic 1 · Unit 1</span><strong>1.3 – User Interfaces</strong><span>Edexcel IAL Information Technology</span></div>
-<p class="sidebar-label">On this page</p>
-<nav aria-label="Section navigation"><ol class="side-nav">
-<li><a class="active" href="#section-1"><span class="nav-num">01</span>Lesson content</a></li>
-</ol></nav>
-<p class="sidebar-label" style="margin-top:28px">Topic navigation</p>
-<div style="padding:0 9px"><a href="topic-01.html" style="display:block;padding:10px 12px;border:1px solid rgba(178,152,255,.25);border-radius:10px;color:#e5daff;text-decoration:none;font-size:12.5px;font-weight:750">← Topic 1 dashboard</a></div>
-</div>
-<div class="sidebar-foot">Edexcel International A Level IT<br/><strong>Created by Tr. Sun</strong><br/>© Tr.Sun Education</div>
-</aside>
-<main class="main" id="mainContent"><div class="content">
-<div class="breadcrumbs"><a href="index.html">Home</a><span class="sep">›</span><a href="topic-01.html">Topic 1</a><span class="sep">›</span><span>1.3 User Interfaces</span></div>
-<section aria-labelledby="pageTitle" class="hero">
-<div class="badges"><span class="badge">🎓 AS Level</span><span class="badge">📘 Unit 1</span><span class="badge">Topic 1.3</span></div>
-<h1 id="pageTitle">User Interfaces</h1>
-<p>Topic 1 · Hardware and Software</p>
-<div class="hero-meta"><span>🖥️ Hardware and Devices</span><span>📝 Lesson page template</span></div>
-</section>
-<div class="notice-intro"><strong>Lesson 1.3: </strong>This page is reserved for future lesson notes.</div>
-<section class="lesson-section" id="section-1">
-<div class="section-top"><div class="section-icon">🖥️</div><div><small>Section 01</small><h2>Lesson Content</h2></div></div>
-<!-- START LESSON NOTES: Replace the placeholder below with the complete notes for Topic 1.3. -->
-<div class="edit-anchor" id="lessonContent">
-<div class="placeholder">
-<div aria-hidden="true" class="placeholder-symbol">📖</div>
-<h3>Coming Soon</h3>
-<p>Lesson notes for Topic 1.3 will be added here.</p>
-</div>
-</div>
-<!-- END LESSON NOTES -->
-</section>
-<nav aria-label="Other lessons" class="lesson-navigation"><a href="topic-01-02.html">← Lesson 1.2</a><a class="dashboard-link" href="topic-01.html">Topic 1 Dashboard</a><a href="topic-01-04.html">Lesson 1.4 →</a></nav>
-<footer class="page-footer"><strong>Tr.Sun Education</strong><p>Edexcel International A Level IT</p><p>Created by <strong>Tr. Sun</strong></p></footer>
-</div></main>
-<button aria-label="Back to top" class="to-top" id="toTop" title="Back to top" type="button">↑</button>
-<script>
-    (() => {
-      'use strict';
-      const body = document.body;
-      const menuButton = document.getElementById('menuToggle');
-      const overlay = document.getElementById('overlay');
-      const sidebar = document.getElementById('sidebar');
-      const progress = document.getElementById('readingProgress');
-      const toTop = document.getElementById('toTop');
-      const links = [...document.querySelectorAll('.side-nav a')];
-      const sections = [...document.querySelectorAll('.lesson-section')];
-      let lastFocus = null;
-      function setMenu(open) {
-        body.classList.toggle('menu-open', open);
-        menuButton.setAttribute('aria-expanded', String(open));
-        menuButton.setAttribute('aria-label', open ? 'Close lesson navigation' : 'Open lesson navigation');
-        if (open) {
-          lastFocus = document.activeElement;
-          sidebar.querySelector('.side-nav a')?.focus();
-        } else if (lastFocus && window.innerWidth <= 900) {
-          menuButton.focus();
+      .brand-logo {
+        width: 47px;
+        height: 47px;
+        flex: none;
+        display: grid;
+        place-items: center;
+        border-radius: 13px;
+        background: linear-gradient(140deg, #7356dc, #b976f0);
+        box-shadow: 0 7px 22px rgba(136, 93, 238, 0.22);
+      }
+
+      .brand-title {
+        display: block;
+        font-size: 17px;
+        letter-spacing: -0.35px;
+        font-weight: 800;
+        line-height: 1.25;
+      }
+
+      .brand-tagline {
+        display: block;
+        margin-top: 3px;
+        color: #bdc6dd;
+        font-size: 11px;
+        letter-spacing: 0.2px;
+      }
+
+      .sidebar-scroll {
+        padding: 23px 14px 19px;
+        overflow-y: auto;
+        flex: 1;
+        scrollbar-color: #475569 transparent;
+        scrollbar-width: thin;
+      }
+
+      .sidebar-label {
+        padding: 0 10px;
+        font-size: 11px;
+        color: #93a5c3;
+        font-weight: 800;
+        letter-spacing: 1.25px;
+        text-transform: uppercase;
+        margin: 0 0 11px;
+      }
+
+      .current-lesson {
+        border: 1px solid rgba(178, 152, 255, 0.25);
+        background: linear-gradient(
+          125deg,
+          rgba(127, 87, 226, 0.24),
+          rgba(80, 66, 160, 0.13)
+        );
+        padding: 14px 15px;
+        border-radius: 14px;
+        margin: 0 3px 26px;
+      }
+
+      .current-lesson .eyebrow {
+        font-size: 11px;
+        color: #cfbbff;
+        font-weight: 800;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+      }
+
+      .current-lesson strong {
+        display: block;
+        color: white;
+        font-size: 15px;
+        line-height: 1.4;
+        margin-top: 4px;
+      }
+
+      .current-lesson span:last-child {
+        display: block;
+        font-size: 11px;
+        color: #bbc5dd;
+        margin-top: 5px;
+      }
+
+      .side-nav {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .side-nav a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: #c4cedf;
+        font-size: 12.5px;
+        font-weight: 600;
+        line-height: 1.4;
+        border-radius: 10px;
+        padding: 11px 10px;
+        margin: 3px 0;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+
+      .side-nav a:hover {
+        background: rgba(255, 255, 255, 0.07);
+        color: white;
+      }
+
+      .side-nav a.active {
+        background: linear-gradient(
+          90deg,
+          rgba(147, 103, 241, 0.27),
+          rgba(147, 103, 241, 0.1)
+        );
+        color: white;
+        box-shadow: inset 3px 0 #b79aff;
+      }
+
+      .nav-num {
+        flex: none;
+        width: 24px;
+        height: 24px;
+        border-radius: 7px;
+        display: grid;
+        place-items: center;
+        background: rgba(255, 255, 255, 0.07);
+        font-weight: 800;
+        font-size: 11px;
+        color: #becaef;
+      }
+
+      .side-nav a.active .nav-num {
+        background: #a78bfa;
+        color: #1e1744;
+      }
+
+      .sidebar-foot {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 16px 20px 21px;
+        font-size: 11px;
+        line-height: 1.8;
+        color: #aab8cf;
+      }
+
+      .sidebar-foot strong {
+        color: #ecedfb;
+      }
+
+      .main {
+        margin-left: var(--sidebar-width);
+        min-width: 0;
+        padding: 30px clamp(20px, 4.6vw, 66px) 70px;
+      }
+
+      .content {
+        max-width: 1120px;
+        margin: 0 auto;
+      }
+
+      .breadcrumbs {
+        font-size: 12.5px;
+        color: #6c7990;
+        font-weight: 600;
+        margin: 2px 0 20px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .breadcrumbs a {
+        text-decoration: none;
+        color: #6253a7;
+      }
+
+      .breadcrumbs .sep {
+        color: #afb6c6;
+      }
+
+      .hero {
+        color: white;
+        background: linear-gradient(
+          112deg,
+          #4934b5 0%,
+          #7451d2 52%,
+          #ad72ed 100%
+        );
+        position: relative;
+        overflow: hidden;
+        border-radius: 24px;
+        padding: clamp(28px, 4.2vw, 54px);
+        box-shadow: 0 16px 35px rgba(82, 58, 187, 0.17);
+        margin-bottom: 27px;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        width: 310px;
+        height: 310px;
+        border: 2px solid rgba(255, 255, 255, 0.13);
+        border-radius: 50%;
+        right: -85px;
+        top: -150px;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        width: 235px;
+        height: 235px;
+        background: rgba(255, 255, 255, 0.055);
+        border-radius: 50%;
+        right: 50px;
+        bottom: -170px;
+      }
+
+      .hero > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .badges {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 17px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 11.5px;
+        font-weight: 750;
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+      }
+
+      .hero h1 {
+        font-size: clamp(30px, 4.3vw, 53px);
+        line-height: 1.15;
+        letter-spacing: -1.5px;
+        margin: 0 0 16px;
+        color: white;
+      }
+
+      .hero p {
+        font-size: clamp(14px, 1.65vw, 17px);
+        max-width: 780px;
+        color: #f4eefe;
+        margin: 0;
+        line-height: 1.8;
+      }
+
+      .hero-meta {
+        margin-top: 23px;
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 12.5px;
+        color: #f5ebff;
+      }
+
+      .hero-meta span {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+      }
+
+      .notice-intro {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 21px 25px;
+        margin-bottom: 27px;
+        box-shadow: var(--shadow);
+      }
+
+      .notice-intro strong {
+        color: #4b379a;
+      }
+
+      .lesson-section {
+        background: white;
+        border: 1px solid #e8eaf0;
+        border-radius: var(--radius);
+        padding: clamp(22px, 3.4vw, 39px);
+        margin: 0 0 28px;
+        box-shadow: var(--shadow);
+        scroll-margin-top: 25px;
+      }
+
+      .section-top {
+        display: flex;
+        gap: 15px;
+        align-items: flex-start;
+        padding-bottom: 17px;
+        border-bottom: 1px solid #e9edf5;
+        margin-bottom: 23px;
+      }
+
+      .section-icon {
+        height: 50px;
+        width: 50px;
+        border-radius: 15px;
+        background: linear-gradient(145deg, #ebe6ff, #f5e9ff);
+        display: grid;
+        place-items: center;
+        font-size: 24px;
+        flex: none;
+      }
+
+      .section-top small {
+        display: block;
+        color: #7e62bd;
+        font-size: 11px;
+        letter-spacing: 1.1px;
+        text-transform: uppercase;
+        font-weight: 800;
+        margin: 1px 0 2px;
+      }
+
+      h2 {
+        color: #17243c;
+        line-height: 1.3;
+        font-size: clamp(22px, 2.5vw, 29px);
+        margin: 0;
+        letter-spacing: -0.65px;
+      }
+
+      h3 {
+        font-size: 19px;
+        line-height: 1.4;
+        margin: 27px 0 10px;
+        color: #31256e;
+        letter-spacing: -0.25px;
+      }
+
+      h4 {
+        font-size: 16px;
+        line-height: 1.45;
+        margin: 19px 0 8px;
+        color: #243451;
+      }
+
+      p {
+        margin: 11px 0 16px;
+      }
+
+      ul,
+      ol {
+        padding-left: 23px;
+        margin: 12px 0 20px;
+      }
+
+      li {
+        padding-left: 3px;
+        margin: 5px 0;
+      }
+
+      li::marker {
+        color: #8b5bd8;
+        font-weight: 700;
+      }
+
+      strong {
+        font-weight: 750;
+      }
+
+      em {
+        color: #475569;
+      }
+
+      .definition {
+        margin: 19px 0;
+        background: #f3efff;
+        border: 1px solid #e4d8ff;
+        border-left: 5px solid #8a62e7;
+        border-radius: 12px;
+        padding: 17px 20px;
+      }
+
+      .definition .callout-title {
+        color: #6240ae;
+        font-size: 12px;
+        font-weight: 850;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        margin-bottom: 5px;
+      }
+
+      .definition p,
+      .tip p,
+      .warning p,
+      .example p {
+        margin: 5px 0 0;
+      }
+
+      .tip {
+        background: #eafaf1;
+        border: 1px solid #bdebd1;
+        border-left: 5px solid #25aa6a;
+        padding: 16px 19px;
+        border-radius: 12px;
+        margin: 19px 0;
+      }
+
+      .tip strong {
+        color: #11653e;
+      }
+
+      .warning {
+        background: #fff8e6;
+        border: 1px solid #f5df9e;
+        border-left: 5px solid #e8ad2b;
+        padding: 16px 19px;
+        border-radius: 12px;
+        margin: 20px 0;
+      }
+
+      .warning strong {
+        color: #94600c;
+      }
+
+      .example {
+        background: #f0fafb;
+        border: 1px solid #c9e9ed;
+        padding: 18px 20px;
+        border-radius: 13px;
+        margin: 19px 0;
+      }
+
+      .example strong {
+        color: #146474;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin: 20px 0;
+      }
+
+      .cards.three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .mini-card {
+        border: 1px solid #e2e8f0;
+        padding: 18px;
+        border-radius: 15px;
+        background: #f8fafc;
+      }
+
+      .mini-card h4 {
+        margin: 0 0 7px;
+        color: #2b285f;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .mini-card p {
+        margin: 0;
+        font-size: 13.5px;
+        line-height: 1.7;
+        color: #475569;
+      }
+
+      .mini-card.purple {
+        background: #f6f1ff;
+        border-color: #e7d7ff;
+      }
+
+      .mini-card.blue {
+        background: #eef6ff;
+        border-color: #d1e5ff;
+      }
+
+      .mini-card.green {
+        background: #ecfbf3;
+        border-color: #c9efd9;
+      }
+
+      .mini-card.peach {
+        background: #fff3ed;
+        border-color: #ffddc8;
+      }
+
+      .mini-card.yellow {
+        background: #fffbed;
+        border-color: #fae9b7;
+      }
+
+      .mini-card.cyan {
+        background: #edfbfc;
+        border-color: #c6edf2;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid #e5eaf3;
+        border-radius: 13px;
+        margin: 17px 0 22px;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        min-width: 555px;
+        font-size: 13.5px;
+        line-height: 1.55;
+      }
+
+      thead {
+        background: #ede9ff;
+        color: #483498;
+      }
+
+      th {
+        text-align: left;
+        padding: 13px 15px;
+        font-size: 12.5px;
+        font-weight: 800;
+      }
+
+      td {
+        padding: 12px 15px;
+        vertical-align: top;
+        border-top: 1px solid #e7ebf4;
+      }
+
+      tbody tr:nth-child(even) {
+        background: #fafbff;
+      }
+
+      td:first-child {
+        font-weight: 650;
+        color: #30435a;
+      }
+
+      .rule {
+        background: #162238;
+        color: #e9edff;
+        padding: 19px 23px;
+        border-radius: 13px;
+        overflow: auto;
+        font:
+          13px/1.9 ui-monospace,
+          SFMono-Regular,
+          Consolas,
+          monospace;
+        white-space: pre-wrap;
+        margin: 14px 0;
+      }
+
+      .rule .purple-text {
+        color: #c5a5ff;
+      }
+
+      .rule .green-text {
+        color: #93e0b1;
+      }
+
+      .diagram {
+        background: #fbfcff;
+        border: 1px solid #e1e5f0;
+        border-radius: 17px;
+        padding: 22px;
+        margin: 22px 0;
+        text-align: center;
+      }
+
+      .diagram-label {
+        font-size: 12px;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        font-weight: 850;
+        color: #7a68aa;
+        margin: 0 0 16px;
+      }
+
+      .flow-vertical {
+        display: grid;
+        justify-items: center;
+        gap: 7px;
+      }
+
+      .flow-node {
+        padding: 12px 19px;
+        border-radius: 11px;
+        border: 1px solid #d5d9e9;
+        background: #fff;
+        max-width: 100%;
+        min-width: 210px;
+        font-size: 13.5px;
+        line-height: 1.45;
+        text-align: center;
+        font-weight: 700;
+      }
+
+      .flow-node small {
+        display: block;
+        color: #64748b;
+        font-weight: 500;
+        font-size: 11.5px;
+        margin-top: 3px;
+      }
+
+      .flow-node.purple {
+        background: #f0eaff;
+        border-color: #d6c5ff;
+        color: #5235ab;
+      }
+
+      .flow-node.blue {
+        background: #eaf3ff;
+        border-color: #c8dffc;
+        color: #245da4;
+      }
+
+      .flow-node.green {
+        background: #e9f9ef;
+        border-color: #b9e8ca;
+        color: #126b3e;
+      }
+
+      .flow-node.yellow {
+        background: #fff8e5;
+        border-color: #f5df9e;
+        color: #97620a;
+      }
+
+      .down-arrow {
+        font-size: 22px;
+        line-height: 1;
+        color: #9183b4;
+      }
+
+      .flow-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        width: 100%;
+        max-width: 600px;
+      }
+
+      .flow-split .branch {
+        border-radius: 12px;
+        padding: 13px;
+        border: 1px solid #e0e8ee;
+        text-align: center;
+      }
+
+      .flow-split .branch.yes {
+        background: #ecfbf3;
+        border-color: #b9e8ca;
+      }
+
+      .flow-split .branch.no {
+        background: #fff0ef;
+        border-color: #f3c6c1;
+      }
+
+      .branch .answer {
+        font-weight: 900;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: block;
+        margin: 0 0 4px;
+      }
+
+      .branch p {
+        font-size: 12.5px;
+        margin: 5px 0;
+      }
+
+      .schema {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 15px;
+        align-items: center;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      .schema-mid {
+        grid-column: 1/-1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .schema .flow-node {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .schema .join {
+        grid-column: 1/-1;
+        display: grid;
+        justify-items: center;
+        gap: 7px;
+      }
+
+      .dfd-figure {
+        overflow: auto;
+        background: #fff;
+        border: 1px solid #e1e5ee;
+        border-radius: 16px;
+        margin: 22px 0;
+        padding: 14px;
+      }
+
+      .dfd-figure svg {
+        display: block;
+        min-width: 650px;
+        width: 100%;
+        height: auto;
+      }
+
+      .dfd-legend {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        color: #6b7280;
+        margin: 10px 4px 5px;
+      }
+
+      .dfd-legend span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .swatch {
+        width: 13px;
+        height: 13px;
+        border-radius: 3px;
+        border: 1px solid #999;
+      }
+
+      .steps {
+        list-style: none;
+        counter-reset: steps;
+        padding: 0;
+        display: grid;
+        gap: 12px;
+        margin: 18px 0;
+      }
+
+      .steps li {
+        counter-increment: steps;
+        position: relative;
+        margin: 0;
+        padding: 14px 15px 14px 60px;
+        background: #f8f9fd;
+        border: 1px solid #e9ecf4;
+        border-radius: 12px;
+        min-height: 58px;
+      }
+
+      .steps li::before {
+        content: counter(steps);
+        position: absolute;
+        left: 15px;
+        top: 15px;
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        color: white;
+        background: #7852d8;
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .steps li strong {
+        display: block;
+        color: #293757;
+      }
+
+      .steps li span {
+        font-size: 13.5px;
+        color: #5d697a;
+      }
+
+      .comparison {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin: 15px 0;
+      }
+
+      .comparison > .mini-card {
+        height: 100%;
+      }
+
+      .activity-header {
+        background: linear-gradient(100deg, #44309d, #845fe0);
+        padding: 21px 24px;
+        border-radius: 15px;
+        color: white;
+        margin: 18px 0 24px;
+      }
+
+      .activity-header strong {
+        font-size: 19px;
+      }
+
+      .activity-header p {
+        color: #efeaff;
+        margin: 6px 0 0;
+        font-size: 14px;
+      }
+
+      .subdivider {
+        border: 0;
+        border-top: 1px solid #e7eaf2;
+        margin: 30px 0;
+      }
+
+      .bottom-nav {
+        display: flex;
+        gap: 14px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        margin: 35px 0 15px;
+      }
+
+      .bottom-nav a {
+        background: white;
+        padding: 13px 18px;
+        border-radius: 12px;
+        text-decoration: none;
+        border: 1px solid #e2e8f0;
+        font-weight: 750;
+        font-size: 13px;
+      }
+
+      .bottom-nav a:hover {
+        border-color: #ab93e9;
+        background: #f8f5ff;
+      }
+
+      .page-foot {
+        text-align: center;
+        color: #8490a3;
+        font-size: 12px;
+        margin-top: 35px;
+      }
+
+      .mobile-header {
+        display: none;
+      }
+
+      .overlay {
+        display: none;
+      }
+
+      .to-top {
+        position: fixed;
+        right: 24px;
+        bottom: 22px;
+        background: #704acf;
+        color: white;
+        border: 0;
+        width: 45px;
+        height: 45px;
+        border-radius: 14px;
+        box-shadow: 0 7px 22px rgba(80, 52, 180, 0.3);
+        font-size: 21px;
+        z-index: 40;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(9px);
+        transition: 0.2s;
+      }
+
+      .to-top.visible {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 1120px) {
+        .cards.three {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }
-      menuButton.addEventListener('click', () => setMenu(!body.classList.contains('menu-open')));
-      overlay.addEventListener('click', () => setMenu(false));
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && body.classList.contains('menu-open')) setMenu(false);
-      });
-      links.forEach(link => link.addEventListener('click', () => {
-        if (body.classList.contains('menu-open')) setMenu(false);
-      }));
-      window.addEventListener('resize', () => {
-        if (window.innerWidth > 900 && body.classList.contains('menu-open')) setMenu(false);
-      });
-      function updateScroll() {
-        const available = document.documentElement.scrollHeight - window.innerHeight;
-        const percent = available > 0 ? Math.min(100, Math.max(0, window.scrollY / available * 100)) : 100;
-        progress.style.width = percent.toFixed(2) + '%';
-        progress.setAttribute('aria-valuenow', Math.round(percent));
-        toTop.classList.toggle('visible', window.scrollY > 470);
-        let current = sections[0]?.id;
-        const threshold = window.innerWidth <= 900 ? 140 : 95;
-        for (const section of sections) {
-          if (section.getBoundingClientRect().top <= threshold) current = section.id;
+
+      @media (max-width: 900px) {
+        .sidebar {
+          transform: translateX(-100%);
+          transition: transform 0.25s ease;
+          top: 0;
+          z-index: 120;
         }
-        links.forEach(link => {
-          const active = link.hash === '#' + current;
-          link.classList.toggle('active', active);
-          if (active) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
+
+        body.menu-open .sidebar {
+          transform: translateX(0);
+        }
+
+        .overlay {
+          display: block;
+          position: fixed;
+          inset: 0;
+          background: rgba(10, 17, 31, 0.58);
+          z-index: 110;
+          opacity: 0;
+          visibility: hidden;
+          transition:
+            opacity 0.25s,
+            visibility 0.25s;
+        }
+
+        body.menu-open .overlay {
+          opacity: 1;
+          visibility: visible;
+        }
+
+        body.menu-open {
+          overflow: hidden;
+        }
+
+        .mobile-header {
+          position: sticky;
+          top: 0;
+          z-index: 80;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          min-height: 61px;
+          padding: 9px 18px;
+          background: #111827;
+          color: white;
+          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+        }
+
+        .menu-toggle {
+          width: 42px;
+          height: 42px;
+          background: rgba(255, 255, 255, 0.09);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          color: white;
+          border-radius: 10px;
+          display: grid;
+          place-items: center;
+          font-size: 23px;
+        }
+
+        .mobile-brand {
+          font-size: 15px;
+          font-weight: 800;
+        }
+
+        .mobile-brand span {
+          display: block;
+          font-size: 10px;
+          font-weight: 500;
+          color: #b4bdd1;
+          line-height: 1.3;
+        }
+
+        .main {
+          margin-left: 0;
+          padding: 22px 20px 60px;
+        }
+
+        html {
+          scroll-padding-top: 80px;
+        }
+
+        .lesson-section {
+          scroll-margin-top: 80px;
+        }
+      }
+
+      @media (max-width: 620px) {
+        body {
+          font-size: 14px;
+          line-height: 1.76;
+        }
+
+        .main {
+          padding: 17px 12px 50px;
+        }
+
+        .hero {
+          padding: 26px 21px;
+          border-radius: 18px;
+        }
+
+        .hero h1 {
+          letter-spacing: -0.75px;
+          font-size: 33px;
+        }
+
+        .lesson-section {
+          padding: 22px 17px;
+          border-radius: 17px;
+          margin-bottom: 17px;
+        }
+
+        .section-top {
+          gap: 12px;
+        }
+
+        .section-icon {
+          width: 42px;
+          height: 42px;
+          font-size: 21px;
+          border-radius: 12px;
+        }
+
+        h2 {
+          font-size: 21px;
+        }
+
+        h3 {
+          font-size: 17px;
+        }
+
+        .cards,
+        .cards.three,
+        .comparison {
+          grid-template-columns: 1fr;
+        }
+
+        .notice-intro {
+          padding: 17px 19px;
+        }
+
+        .flow-split {
+          gap: 7px;
+        }
+
+        .flow-split .branch {
+          padding: 9px 7px;
+        }
+
+        .flow-node {
+          min-width: 0;
+        }
+
+        .diagram {
+          padding: 14px 10px;
+        }
+
+        .schema {
+          gap: 8px;
+        }
+
+        .hero-meta {
+          gap: 8px;
+        }
+
+        .breadcrumbs {
+          font-size: 11px;
+        }
+
+        .bottom-nav {
+          flex-direction: column;
+        }
+
+        .bottom-nav a {
+          text-align: center;
+        }
+
+        .to-top {
+          right: 13px;
+          bottom: 15px;
+          width: 42px;
+          height: 42px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+        }
+      }
+
+      @media print {
+        .sidebar,
+        .mobile-header,
+        .overlay,
+        .reading-progress,
+        .to-top,
+        .bottom-nav {
+          display: none !important;
+        }
+
+        .main {
+          margin: 0;
+          padding: 0;
+        }
+
+        .hero {
+          box-shadow: none;
+        }
+
+        .lesson-section {
+          break-inside: avoid;
+          box-shadow: none;
+        }
+
+        .table-wrap {
+          overflow: visible;
+        }
+
+        body {
+          background: white;
+        }
+
+        a {
+          color: inherit;
+        }
+      }
+
+      .lesson-navigation {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 24px 0 10px;
+      }
+
+      .lesson-navigation a {
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 18px;
+        border-radius: 11px;
+        font-size: 13px;
+        font-weight: 750;
+        color: #5a38c3;
+        background: #f2edff;
+        border: 1px solid #e0d4ff;
+      }
+
+      .lesson-navigation a:hover {
+        background: #e8deff;
+      }
+
+      .page-footer {
+        padding: 25px 15px;
+        text-align: center;
+        color: #8995aa;
+        font-size: 12px;
+      }
+
+      .page-footer p {
+        margin: 4px;
+      }
+    </style>
+  </head>
+  <body id="top">
+    <div
+      class="reading-progress"
+      id="readingProgress"
+      role="progressbar"
+      aria-label="Reading progress"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    ></div>
+    <header class="mobile-header">
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open lesson navigation"
+        aria-controls="sidebar"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+      <div class="mobile-brand">
+        Tr.Sun Education<span>Learn · Explore · Achieve</span>
+      </div>
+    </header>
+    <div class="overlay" id="overlay" aria-hidden="true"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Lesson navigation">
+      <a
+        class="brand"
+        href="topic-01.html"
+        aria-label="Return to Topic 1 dashboard"
+      >
+        <div class="brand-logo" aria-hidden="true">
+          <svg
+            width="33"
+            height="33"
+            viewBox="0 0 40 40"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M4 15.5 20 8l16 7.5L20 23 4 15.5Z"
+              stroke="white"
+              stroke-width="2.4"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M11 19.5V26c5.3 4.3 12.7 4.3 18 0v-6.5"
+              stroke="white"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+            <path
+              d="M35.5 17v11"
+              stroke="white"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+            <circle cx="35.5" cy="30" r="2" fill="white" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">Tr.Sun Education</span
+          ><span class="brand-tagline">Learn · Explore · Achieve</span>
+        </div>
+      </a>
+      <div class="sidebar-scroll">
+        <p class="sidebar-label">Current lesson</p>
+        <div class="current-lesson">
+          <span class="eyebrow">Topic 1 · Lesson 3</span>
+          <strong>User Interfaces</strong>
+        </div>
+
+        <p class="sidebar-label">On this page</p>
+        <nav id="pageNav" aria-label="Section navigation">
+          <ol class="side-nav">
+            <li>
+              <a href="#section-1"
+                ><span class="nav-num">01</span>What is a user interface?</a
+              >
+            </li>
+            <li>
+              <a href="#section-2"
+                ><span class="nav-num">02</span>Types of user interfaces</a
+              >
+            </li>
+            <li>
+              <a href="#section-3"
+                ><span class="nav-num">03</span>Comparing interfaces</a
+              >
+            </li>
+            <li>
+              <a href="#section-4"
+                ><span class="nav-num">04</span>Importance of good design</a
+              >
+            </li>
+            <li>
+              <a href="#section-5"
+                ><span class="nav-num">05</span>Choosing an interface</a
+              >
+            </li>
+          </ol>
+        </nav>
+      </div>
+      <div class="sidebar-foot">
+        <strong>Topic 1 · Digital Devices</strong><br />Unit 1 · AS Level<br /><span
+          style="display: inline-block; margin-top: 8px"
+          >Created by Tr. Sun</span
+        >
+      </div>
+    </aside>
+    <main class="main" id="mainContent">
+      <div class="content">
+
+
+        <div class="breadcrumbs">
+          <a href="index.html">Home</a><span class="sep">›</span
+          ><a href="topic-01.html">Topic 1</a><span class="sep">›</span
+          ><span>1.3 User Interfaces</span>
+        </div>
+
+        <section class="hero" aria-labelledby="pageTitle">
+          <div class="badges">
+            <span class="badge">📘 Digital Devices</span
+            ><span class="badge">Topic 01-03</span
+            ><span class="badge">📝 Study Notes</span>
+          </div>
+          <h1 id="pageTitle">User Interfaces</h1>
+
+        </section>
+
+
+        <section class="lesson-section" id="section-1">
+          <div class="section-top">
+            <div class="section-icon">🧑‍💻</div>
+            <div>
+              <small>Section 01</small>
+              <h2>What Is a User Interface?</h2>
+            </div>
+          </div>
+          <p>
+            A <strong>user interface (UI)</strong> is the part of a device or
+            computer system that allows a person to interact and communicate
+            with it. It provides a way for the user to give instructions, select
+            functions and receive information or feedback from the device.
+          </p>
+          <div class="definition">
+            <div class="callout-title">Key definition</div>
+            <p>
+              A <strong>user interface</strong> is the means by which a user
+              interacts with and controls a device or computer system.
+            </p>
+          </div>
+          <p>
+            People use interfaces every day, often without thinking about them.
+            For example, a person may press buttons on a television remote, tap
+            an icon on a smartphone or use a mouse to select an application on a
+            computer. Each of these actions is an interaction with a user
+            interface.
+          </p>
+          <h3>Examples of user interfaces in everyday devices</h3>
+          <div class="cards">
+            <article class="mini-card purple">
+              <h4>🖱️ Computer mouse</h4>
+              <p>
+                A mouse has a simple physical interface, usually with two main
+                buttons and a scroll wheel. The user presses or moves these
+                controls to interact with a computer.
+              </p>
+            </article>
+            <article class="mini-card blue">
+              <h4>📱 Smartphone</h4>
+              <p>
+                A smartphone normally uses a touchscreen interface. The user
+                taps icons, types on an on-screen keyboard and swipes between
+                screens.
+              </p>
+            </article>
+            <article class="mini-card green">
+              <h4>📺 Television</h4>
+              <p>
+                A television may be controlled using physical buttons on the
+                device or a remote control with buttons for power, volume and
+                channel selection.
+              </p>
+            </article>
+            <article class="mini-card peach">
+              <h4>🧺 Washing machine</h4>
+              <p>
+                A washing machine may use buttons, dials and a small display to
+                let the user select a washing programme and adjust settings.
+              </p>
+            </article>
+          </div>
+          <h3>How a user interface works</h3>
+          <p>
+            The user interface acts as the communication point between a person
+            and the device. A typical interaction can be understood in three
+            stages:
+          </p>
+          <div class="diagram">
+            <p class="diagram-label">The basic interaction process</p>
+            <div class="flow-vertical">
+              <div class="flow-node purple">
+                1. User input<small
+                  >The person presses a button, touches the screen, types or
+                  moves a pointer.</small
+                >
+              </div>
+              <div class="down-arrow">↓</div>
+              <div class="flow-node blue">
+                2. Device processes the instruction<small
+                  >The hardware and software respond to the user's
+                  action.</small
+                >
+              </div>
+              <div class="down-arrow">↓</div>
+              <div class="flow-node green">
+                3. Output or feedback<small
+                  >The device performs an action or displays information to the
+                  user.</small
+                >
+              </div>
+            </div>
+          </div>
+          <div class="example">
+            <strong>Example – Opening an application:</strong>
+            <p>
+              A user taps the camera icon on a smartphone. The phone processes
+              the touch input and opens the camera application. The screen then
+              displays the camera view. The icon, touchscreen and displayed
+              response are all parts of the interaction.
+            </p>
+          </div>
+          <div class="tip">
+            <strong>Remember:</strong>
+            <p>
+              A user interface does not have to be a screen. Physical buttons,
+              switches, dials and other controls can also form a user interface.
+            </p>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="section-2">
+          <div class="section-top">
+            <div class="section-icon">🎛️</div>
+            <div>
+              <small>Section 02</small>
+              <h2>Types of User Interfaces</h2>
+            </div>
+          </div>
+          <p>
+            Different devices use different types of user interfaces. The type
+            chosen depends on the device, the tasks it needs to perform and the
+            people who will use it. Some devices use one main type, while others
+            combine several types.
+          </p>
+          <h3>1. Physical or hardware-based interface</h3>
+          <p>
+            A <strong>physical interface</strong> uses real, physical controls
+            such as buttons, switches, dials, knobs or keys. The user interacts
+            directly with these controls to operate the device.
+          </p>
+          <div class="cards">
+            <article class="mini-card purple">
+              <h4>Examples</h4>
+              <ul>
+                <li>Buttons on a television remote.</li>
+                <li>Volume and channel buttons on a television.</li>
+                <li>Dials and buttons on a microwave.</li>
+                <li>Buttons and scroll wheel on a mouse.</li>
+              </ul>
+            </article>
+            <article class="mini-card blue">
+              <h4>Advantages</h4>
+              <ul>
+                <li>
+                  Simple to understand when there are only a few controls.
+                </li>
+                <li>Provides physical or tactile feedback.</li>
+                <li>
+                  Can often be operated without looking directly at the
+                  controls.
+                </li>
+              </ul>
+            </article>
+            <article class="mini-card peach">
+              <h4>Disadvantages</h4>
+              <ul>
+                <li>Many controls can make a device confusing.</li>
+                <li>Physical controls take up space.</li>
+                <li>
+                  Adding new functions may require more buttons or controls.
+                </li>
+              </ul>
+            </article>
+          </div>
+          <div class="example">
+            <strong>Example:</strong>
+            <p>
+              A computer mouse normally has two main buttons and a scroll wheel.
+              Because it has a limited number of controls and a focused purpose,
+              its physical interface is relatively easy to learn.
+            </p>
+          </div>
+          <hr class="subdivider" />
+          <h3>2. Graphical User Interface (GUI)</h3>
+          <p>
+            A <strong>Graphical User Interface (GUI)</strong> allows users to
+            interact with a device through graphical elements displayed on a
+            screen. Instead of entering text commands for every action, users
+            can select icons, click buttons, open windows and choose options
+            from menus.
+          </p>
+          <p>
+            A common way of describing a GUI is <strong>WIMP</strong>. This
+            stands for Windows, Icons, Menus and Pointer.
+          </p>
+          <div class="cards">
+            <article class="mini-card purple">
+              <h4>🪟 Windows</h4>
+              <p>
+                Separate areas of the screen in which applications, folders or
+                documents are displayed.
+              </p>
+            </article>
+            <article class="mini-card blue">
+              <h4>🔷 Icons</h4>
+              <p>
+                Small pictures or symbols representing files, folders,
+                applications or commands.
+              </p>
+            </article>
+            <article class="mini-card green">
+              <h4>📋 Menus</h4>
+              <p>
+                Lists of commands or options that users can select to perform an
+                action.
+              </p>
+            </article>
+            <article class="mini-card peach">
+              <h4>🖱️ Pointer</h4>
+              <p>
+                An on-screen indicator controlled by a mouse, touchpad or
+                another pointing device.
+              </p>
+            </article>
+          </div>
+          <p>
+            <strong>Examples:</strong> Desktop computers, laptops, tablets and
+            smartphones commonly use graphical user interfaces.
+          </p>
+          <div class="comparison">
+            <article class="mini-card green">
+              <h4>Advantages of a GUI</h4>
+              <ul>
+                <li>
+                  Usually easy to learn because users can recognise visual
+                  elements.
+                </li>
+                <li>Users do not need to memorise many commands.</li>
+                <li>
+                  Several applications or documents can be displayed in separate
+                  windows.
+                </li>
+                <li>Suitable for a wide range of everyday tasks.</li>
+              </ul>
+            </article>
+            <article class="mini-card peach">
+              <h4>Disadvantages of a GUI</h4>
+              <ul>
+                <li>
+                  Generally requires more memory and processing power than a
+                  simple command interface.
+                </li>
+                <li>Windows, icons and menus can take up screen space.</li>
+                <li>A crowded interface can become confusing.</li>
+                <li>Some tasks may require several clicks or selections.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="example">
+            <strong>Example – Opening a document:</strong>
+            <p>
+              A user moves the pointer over a document icon and double-clicks
+              it. The computer opens the document in a window, where the user
+              can read or edit it.
+            </p>
+          </div>
+          <hr class="subdivider" />
+          <h3>3. Command-Line Interface (CLI)</h3>
+          <p>
+            A <strong>Command-Line Interface (CLI)</strong> allows users to
+            interact with a computer by typing text commands, usually using a
+            keyboard. The computer interprets each command and carries out the
+            requested task.
+          </p>
+          <p>
+            Unlike a GUI, a CLI does not rely on selecting graphical icons and
+            menus. Users need to know the correct commands and enter them using
+            the required syntax.
+          </p>
+          <div class="diagram">
+            <p class="diagram-label">Example of a command-line instruction</p>
+            <div
+              class="flow-node"
+              style="
+                background: #172033;
+                color: #e5e7eb;
+                text-align: left;
+                font-family: ui-monospace, monospace;
+              "
+            >
+              C:\Users\Student&gt; mkdir ICT<small style="color: #cbd5e1"
+                >The command creates a new folder named ICT in the current
+                location.</small
+              >
+            </div>
+          </div>
+          <p><strong>Examples of CLI commands:</strong></p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Command</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>dir</code></td>
+                  <td>
+                    Displays files and folders in a Windows command prompt.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>cd</code></td>
+                  <td>Changes the current directory or folder.</td>
+                </tr>
+                <tr>
+                  <td><code>mkdir</code></td>
+                  <td>Creates a new directory or folder.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <strong>Examples of systems that use a CLI:</strong> Windows Command
+            Prompt, Linux Terminal and macOS Terminal. CLI tools are also
+            commonly used to manage computer servers.
+          </p>
+          <div class="comparison">
+            <article class="mini-card green">
+              <h4>Advantages of a CLI</h4>
+              <ul>
+                <li>Experienced users can carry out tasks quickly.</li>
+                <li>Often uses fewer system resources than a GUI.</li>
+                <li>Provides precise control over the system.</li>
+                <li>
+                  Commands can be combined in scripts to automate repetitive
+                  tasks.
+                </li>
+              </ul>
+            </article>
+            <article class="mini-card peach">
+              <h4>Disadvantages of a CLI</h4>
+              <ul>
+                <li>Users must learn and remember commands.</li>
+                <li>Not usually suitable for beginners.</li>
+                <li>Incorrect syntax can cause errors.</li>
+                <li>
+                  It may be difficult to discover available options without
+                  knowing the commands.
+                </li>
+              </ul>
+            </article>
+          </div>
+          <hr class="subdivider" />
+          <h3>4. Menu-driven interface</h3>
+          <p>
+            A <strong>menu-driven interface</strong> allows users to interact
+            with a device by choosing from a list of options displayed on a
+            screen. The user is guided through the available choices and usually
+            does not need to remember commands.
+          </p>
+          <p>
+            <strong>Examples:</strong> Automated Teller Machines (ATMs), ticket
+            machines, self-service ordering kiosks and some digital cameras.
+          </p>
+          <div class="example">
+            <strong>Example – Using an ATM:</strong>
+            <p>
+              The ATM displays options such as checking a balance, withdrawing
+              cash or viewing recent transactions. The user selects an option
+              and follows the instructions shown on the screen.
+            </p>
+          </div>
+          <div class="comparison">
+            <article class="mini-card green">
+              <h4>Advantages</h4>
+              <ul>
+                <li>Options are clearly presented.</li>
+                <li>Easy for inexperienced users to follow.</li>
+                <li>Users do not need to memorise commands.</li>
+                <li>
+                  Can reduce invalid input by limiting the available choices.
+                </li>
+              </ul>
+            </article>
+            <article class="mini-card peach">
+              <h4>Disadvantages</h4>
+              <ul>
+                <li>Several menu levels may be needed to reach an option.</li>
+                <li>Finding a particular function can take time.</li>
+                <li>Users are limited to the options provided.</li>
+                <li>Poorly organised menus can be confusing.</li>
+              </ul>
+            </article>
+          </div>
+          <hr class="subdivider" />
+          <h3>5. Touchscreen interface</h3>
+          <p>
+            A <strong>touchscreen interface</strong> allows users to interact
+            directly with a screen by touching it with their fingers or a
+            stylus. Users can select items and control the device using
+            gestures.
+          </p>
+          <div class="cards">
+            <article class="mini-card purple">
+              <h4>Tap</h4>
+              <p>
+                Touching the screen once to select an item or open an
+                application.
+              </p>
+            </article>
+            <article class="mini-card blue">
+              <h4>Swipe</h4>
+              <p>
+                Moving a finger across the screen to scroll or change pages.
+              </p>
+            </article>
+            <article class="mini-card green">
+              <h4>Drag</h4>
+              <p>Touching an object and moving it to another position.</p>
+            </article>
+            <article class="mini-card peach">
+              <h4>Pinch and spread</h4>
+              <p>
+                Moving two fingers closer together to zoom out, or farther apart
+                to zoom in.
+              </p>
+            </article>
+          </div>
+          <p>
+            <strong>Examples:</strong> Smartphones, tablets, ticket machines,
+            information kiosks and interactive displays.
+          </p>
+          <div class="comparison">
+            <article class="mini-card green">
+              <h4>Advantages</h4>
+              <ul>
+                <li>Direct and natural interaction with on-screen items.</li>
+                <li>Does not normally require a separate mouse or keyboard.</li>
+                <li>Supports gestures such as tapping, swiping and zooming.</li>
+                <li>Can make portable devices compact and convenient.</li>
+              </ul>
+            </article>
+            <article class="mini-card peach">
+              <h4>Disadvantages</h4>
+              <ul>
+                <li>
+                  Fingerprints and dirt can make the screen harder to see.
+                </li>
+                <li>
+                  Can be difficult to use with wet fingers or some gloves.
+                </li>
+                <li>Users may accidentally touch the wrong option.</li>
+                <li>
+                  The screen can be damaged if the device is dropped or hit.
+                </li>
+              </ul>
+            </article>
+          </div>
+          <div class="tip">
+            <strong>Important distinction:</strong>
+            <p>
+              A touchscreen and a GUI are not exactly the same thing. A GUI
+              describes the graphical elements shown on the screen, while a
+              touchscreen describes how the user provides input. A smartphone
+              commonly combines both.
+            </p>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="section-3">
+          <div class="section-top">
+            <div class="section-icon">⚖️</div>
+            <div>
+              <small>Section 03</small>
+              <h2>Comparing Different User Interfaces</h2>
+            </div>
+          </div>
+          <p>
+            Each type of interface has strengths and limitations. The most
+            suitable interface depends on the device and the tasks users need to
+            complete.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>How the user interacts</th>
+                  <th>Common examples</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Physical</strong></td>
+                  <td>
+                    Pressing buttons, turning dials or operating switches.
+                  </td>
+                  <td>Remote control, mouse, microwave.</td>
+                </tr>
+                <tr>
+                  <td><strong>GUI</strong></td>
+                  <td>
+                    Selecting windows, icons and menus using a pointer or touch.
+                  </td>
+                  <td>Desktop computer, laptop, smartphone.</td>
+                </tr>
+                <tr>
+                  <td><strong>CLI</strong></td>
+                  <td>Typing text commands using a keyboard.</td>
+                  <td>Command Prompt, Terminal, servers.</td>
+                </tr>
+                <tr>
+                  <td><strong>Menu-driven</strong></td>
+                  <td>Selecting options from displayed menus.</td>
+                  <td>ATM, ticket machine, self-service kiosk.</td>
+                </tr>
+                <tr>
+                  <td><strong>Touchscreen</strong></td>
+                  <td>Touching the screen and using gestures.</td>
+                  <td>Smartphone, tablet, information kiosk.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>GUI compared with CLI</h3>
+          <p>
+            GUI and CLI are two common ways of interacting with computer
+            systems, but they work differently.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>GUI</th>
+                  <th>CLI</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    Uses graphical elements such as windows, icons and menus.
+                  </td>
+                  <td>Uses text-based commands.</td>
+                </tr>
+                <tr>
+                  <td>Usually easier for beginners to learn.</td>
+                  <td>Requires users to know the correct commands.</td>
+                </tr>
+                <tr>
+                  <td>
+                    Often operated using a mouse, touchpad or touchscreen.
+                  </td>
+                  <td>Mainly operated using a keyboard.</td>
+                </tr>
+                <tr>
+                  <td>Generally requires more system resources.</td>
+                  <td>Generally requires fewer system resources.</td>
+                </tr>
+                <tr>
+                  <td>
+                    Well suited to everyday tasks and visual applications.
+                  </td>
+                  <td>
+                    Useful for administration, precise control and automation.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tip">
+            <strong>Remember:</strong>
+            <p>
+              There is no single interface that is best for every situation. A
+              GUI may be easier for general users, while a CLI may be more
+              efficient for an experienced system administrator performing
+              repetitive tasks.
+            </p>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="section-4">
+          <div class="section-top">
+            <div class="section-icon">✨</div>
+            <div>
+              <small>Section 04</small>
+              <h2>Importance of a Good User Interface</h2>
+            </div>
+          </div>
+          <p>
+            The user interface is important because it affects how easily and
+            effectively a person can use a device. A well-designed interface
+            helps users complete tasks without unnecessary difficulty. It should
+            be as simple and understandable as possible.
+          </p>
+          <p>
+            Designing a good interface can be straightforward for a device with
+            only a few functions. It becomes more challenging when a device
+            needs to support many different tasks.
+          </p>
+          <h3>Simple devices and complex devices</h3>
+          <div class="comparison">
+            <article class="mini-card blue">
+              <h4>Simple device – Computer mouse</h4>
+              <p>
+                A mouse has a small number of controls, usually two main buttons
+                and a scroll wheel. Each control has a clear purpose, so most
+                users can learn how to operate it quickly.
+              </p>
+            </article>
+            <article class="mini-card purple">
+              <h4>Complex device – Desktop computer</h4>
+              <p>
+                A desktop computer may be used for writing documents, playing
+                music, browsing the Internet, editing photographs, creating
+                presentations and playing games. Its interface needs to organise
+                many functions without overwhelming the user.
+              </p>
+            </article>
+          </div>
+          <h3>Characteristics of a good user interface</h3>
+          <div class="cards">
+            <article class="mini-card purple">
+              <h4>1. Simple to use</h4>
+              <p>
+                Users should be able to understand how to operate the device
+                without unnecessary steps or complications.
+              </p>
+            </article>
+            <article class="mini-card blue">
+              <h4>2. Easy to understand</h4>
+              <p>
+                Buttons, icons and menu labels should make their purpose clear
+                so users can recognise what will happen when they select them.
+              </p>
+            </article>
+            <article class="mini-card green">
+              <h4>3. Consistent</h4>
+              <p>
+                Similar controls and actions should work in similar ways
+                throughout the interface. This helps users learn and predict how
+                the device will behave.
+              </p>
+            </article>
+            <article class="mini-card peach">
+              <h4>4. Easy to navigate</h4>
+              <p>
+                Users should be able to find the functions and information they
+                need without getting lost in complicated menus.
+              </p>
+            </article>
+            <article class="mini-card yellow">
+              <h4>5. Provides feedback</h4>
+              <p>
+                The device should respond to user actions and communicate what
+                has happened. For example, it may display a message confirming
+                that a document has been saved.
+              </p>
+            </article>
+            <article class="mini-card cyan">
+              <h4>6. Helps prevent errors</h4>
+              <p>
+                The interface should reduce the chance of mistakes. For example,
+                it may ask the user to confirm before permanently deleting an
+                important file.
+              </p>
+            </article>
+          </div>
+          <h3>Why simplicity becomes difficult</h3>
+          <p>
+            A device with only two or three functions can have a very simple
+            interface. However, when many functions are added, the designer must
+            decide how to organise them. If every function is displayed at once,
+            the screen may become crowded. If functions are hidden in too many
+            menus, users may struggle to find them.
+          </p>
+          <div class="example">
+            <strong>Example – Photograph editing:</strong>
+            <p>
+              A photograph-editing application may include tools for cropping,
+              changing brightness, adjusting colour, removing objects and
+              applying filters. A good interface groups related tools together
+              and uses clear icons or labels so users can find the function they
+              need.
+            </p>
+          </div>
+          <div class="tip">
+            <strong>Key idea:</strong>
+            <p>
+              A good user interface balances the number of available functions
+              with ease of use. It should provide the controls users need
+              without making the device unnecessarily complicated.
+            </p>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="section-5">
+          <div class="section-top">
+            <div class="section-icon">🎯</div>
+            <div>
+              <small>Section 05</small>
+              <h2>Choosing the Right User Interface</h2>
+            </div>
+          </div>
+          <p>
+            The most appropriate user interface depends on the purpose of the
+            device and the needs of the people using it. A designer must
+            consider what the device is expected to do and how users will
+            interact with it.
+          </p>
+          <div class="cards">
+            <article class="mini-card purple">
+              <h4>Purpose of the device</h4>
+              <p>
+                The interface should support the tasks the device is designed to
+                perform. A simple remote control does not need the same
+                interface as a desktop computer.
+              </p>
+            </article>
+            <article class="mini-card blue">
+              <h4>Target users</h4>
+              <p>
+                The interface should suit the knowledge, experience and needs of
+                the people who will use the device.
+              </p>
+            </article>
+            <article class="mini-card green">
+              <h4>Number and complexity of functions</h4>
+              <p>
+                A device with many functions needs a way to organise them so
+                that users can find and operate each one.
+              </p>
+            </article>
+            <article class="mini-card peach">
+              <h4>Ease of use</h4>
+              <p>
+                Users should be able to learn the interface and complete common
+                tasks without unnecessary difficulty.
+              </p>
+            </article>
+            <article class="mini-card yellow">
+              <h4>Environment of use</h4>
+              <p>
+                The place and conditions in which the device is used can affect
+                the best choice. For example, a touchscreen may be less
+                convenient in an environment where users must wear thick gloves.
+              </p>
+            </article>
+          </div>
+          <h3>Real-world example – An ATM</h3>
+          <p>
+            An Automated Teller Machine (ATM) allows people to carry out banking
+            activities without needing direct assistance from a bank employee.
+            Its interface is designed to guide users through a small set of
+            common tasks.
+          </p>
+          <div class="definition">
+            <div class="callout-title">
+              How the ATM interface helps the user
+            </div>
+            <p>
+              An ATM may combine a screen, menu options, a keypad, physical
+              selection buttons and a card reader. The screen displays
+              instructions, the keypad accepts numerical input, and the buttons
+              allow the user to select available services.
+            </p>
+          </div>
+          <h3>Example process – Withdrawing cash</h3>
+          <div class="diagram">
+            <p class="diagram-label">A typical ATM withdrawal process</p>
+            <div class="flow-vertical">
+              <div class="flow-node purple">
+                1. Insert bank card<small
+                  >The card reader receives the card information.</small
+                >
+              </div>
+              <div class="down-arrow">↓</div>
+              <div class="flow-node blue">
+                2. Enter PIN<small
+                  >The user enters their personal identification number using
+                  the keypad.</small
+                >
+              </div>
+              <div class="down-arrow">↓</div>
+              <div class="flow-node green">
+                3. Select withdrawal<small
+                  >The user chooses the withdrawal option from the menu.</small
+                >
+              </div>
+              <div class="down-arrow">↓</div>
+              <div class="flow-node peach">
+                4. Enter and confirm amount<small
+                  >The user enters the amount and confirms the
+                  transaction.</small
+                >
+              </div>
+              <div class="down-arrow">↓</div>
+              <div class="flow-node yellow">
+                5. Collect cash and card<small
+                  >The ATM completes the transaction and provides the requested
+                  output.</small
+                >
+              </div>
+            </div>
+          </div>
+          <p>
+            The ATM interface makes the process easier by displaying clear
+            options and guiding the user through each stage. The combination of
+            screen menus and physical controls is suitable for a device that
+            performs a limited range of clearly defined tasks.
+          </p>
+          <div class="tip">
+            <strong>Final point:</strong>
+            <p>
+              The purpose of a user interface is to make communication between a
+              person and a device as easy and effective as possible. The best
+              interface is one that suits the device, its functions and its
+              users.
+            </p>
+          </div>
+        </section>
+
+        <nav class="lesson-navigation" aria-label="Lesson navigation">
+          <a href="topic-01-02.html">← Topic 1.2</a
+          ><a href="topic-01-04.html"> Topic 1.4 →</a>
+        </nav>
+        <footer class="page-footer">
+          <strong>Tr.Sun Education</strong>
+          <p>Digital Devices · Topic 01-03</p>
+          <p>Created by <strong>Tr. Sun</strong></p>
+        </footer>
+      </div>
+    </main>
+    <button
+      class="to-top"
+      type="button"
+      id="toTop"
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      ↑
+    </button>
+    <script>
+      (() => {
+        "use strict";
+        const body = document.body;
+        const menuButton = document.getElementById("menuToggle");
+        const overlay = document.getElementById("overlay");
+        const sidebar = document.getElementById("sidebar");
+        const progress = document.getElementById("readingProgress");
+        const toTop = document.getElementById("toTop");
+        const pageLinks = [...document.querySelectorAll("#pageNav a")];
+        const sidebarLinks = [...sidebar.querySelectorAll("a")];
+        const sections = [...document.querySelectorAll(".lesson-section")];
+        let lastFocus = null;
+        function setMenu(open) {
+          body.classList.toggle("menu-open", open);
+          menuButton.setAttribute("aria-expanded", String(open));
+          menuButton.setAttribute(
+            "aria-label",
+            open ? "Close lesson navigation" : "Open lesson navigation",
+          );
+          if (open) {
+            lastFocus = document.activeElement;
+            sidebar.querySelector(".side-nav a")?.focus();
+          } else if (lastFocus && window.innerWidth <= 900) {
+            menuButton.focus();
+          }
+        }
+        menuButton.addEventListener("click", () =>
+          setMenu(!body.classList.contains("menu-open")),
+        );
+        overlay.addEventListener("click", () => setMenu(false));
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && body.classList.contains("menu-open"))
+            setMenu(false);
         });
-      }
-      let scheduled = false;
-      window.addEventListener('scroll', () => {
-        if (scheduled) return;
-        scheduled = true;
-        requestAnimationFrame(() => { updateScroll(); scheduled = false; });
-      }, { passive: true });
-      window.addEventListener('resize', updateScroll);
-      toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
-      updateScroll();
-    })();
-  </script>
-</body>
+        sidebarLinks.forEach((link) =>
+          link.addEventListener("click", () => {
+            if (body.classList.contains("menu-open")) setMenu(false);
+          }),
+        );
+        window.addEventListener("resize", () => {
+          if (window.innerWidth > 900 && body.classList.contains("menu-open"))
+            setMenu(false);
+        });
+        function updateScroll() {
+          const available =
+            document.documentElement.scrollHeight - window.innerHeight;
+          const percent =
+            available > 0
+              ? Math.min(100, Math.max(0, (window.scrollY / available) * 100))
+              : 100;
+          progress.style.width = percent.toFixed(2) + "%";
+          progress.setAttribute("aria-valuenow", Math.round(percent));
+          toTop.classList.toggle("visible", window.scrollY > 470);
+          let current = sections[0]?.id;
+          const threshold = window.innerWidth <= 900 ? 140 : 95;
+          for (const section of sections) {
+            if (section.getBoundingClientRect().top <= threshold)
+              current = section.id;
+          }
+          pageLinks.forEach((link) => {
+            const active = link.hash === "#" + current;
+            link.classList.toggle("active", active);
+            if (active) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+          });
+        }
+        let scheduled = false;
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (scheduled) return;
+            scheduled = true;
+            requestAnimationFrame(() => {
+              updateScroll();
+              scheduled = false;
+            });
+          },
+          { passive: true },
+        );
+        window.addEventListener("resize", updateScroll);
+        toTop.addEventListener("click", () =>
+          window.scrollTo({
+            top: 0,
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+              .matches
+              ? "auto"
+              : "smooth",
+          }),
+        );
+        updateScroll();
+      })();
+    </script>
+  </body>
 </html>

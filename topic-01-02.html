@@ -1,1368 +1,2624 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="#111827" name="theme-color"/>
-<meta content="Topic 1.2: Storage Technologies. Empty lesson template for Edexcel IAL IT AS Level Unit 1." name="description"/>
-<title>Topic 1.2 – Storage Technologies | Tr.Sun Education</title>
-<style>
-    :root {
-      --navy: #111827;
-      --navy-soft: #1d293b;
-      --purple: #6d4ed6;
-      --purple-deep: #4934b5;
-      --pink: #ad72ed;
-      --ink: #1e293b;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --page: #f4f6fb;
-      --white: #fff;
-      --radius: 20px;
-      --sidebar-width: 282px;
-      --shadow: 0 8px 30px rgba(31, 41, 55, .055);
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 28px
-    }
-
-    body {
-      margin: 0;
-      background: var(--page);
-      color: var(--ink);
-      font: 16px/1.75 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
-    }
-
-    a {
-      color: #5f40c7
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 3px solid #c5b6ff;
-      outline-offset: 3px
-    }
-
-    button {
-      font: inherit;
-      cursor: pointer
-    }
-
-    .reading-progress {
-      position: fixed;
-      inset: 0 auto auto 0;
-      height: 4px;
-      width: 0;
-      background: linear-gradient(90deg, #a78bfa, #ec8bd3);
-      z-index: 200;
-      transition: width .1s
-    }
-
-    .sidebar {
-      position: fixed;
-      z-index: 100;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      width: var(--sidebar-width);
-      background: var(--navy);
-      color: #d7def0;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 4px 0 18px rgba(15, 23, 42, .10)
-    }
-
-    .brand {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      padding: 26px 21px 23px;
-      text-decoration: none;
-      color: white;
-      border-bottom: 1px solid rgba(255, 255, 255, .08)
-    }
-
-    .brand-logo {
-      width: 47px;
-      height: 47px;
-      flex: none;
-      display: grid;
-      place-items: center;
-      border-radius: 13px;
-      background: linear-gradient(140deg, #7356dc, #b976f0);
-      box-shadow: 0 7px 22px rgba(136, 93, 238, .22)
-    }
-
-    .brand-title {
-      display: block;
-      font-size: 17px;
-      letter-spacing: -.35px;
-      font-weight: 800;
-      line-height: 1.25
-    }
-
-    .brand-tagline {
-      display: block;
-      margin-top: 3px;
-      color: #bdc6dd;
-      font-size: 11px;
-      letter-spacing: .2px
-    }
-
-    .sidebar-scroll {
-      padding: 23px 14px 19px;
-      overflow-y: auto;
-      flex: 1;
-      scrollbar-color: #475569 transparent;
-      scrollbar-width: thin
-    }
-
-    .sidebar-label {
-      padding: 0 10px;
-      font-size: 11px;
-      color: #93a5c3;
-      font-weight: 800;
-      letter-spacing: 1.25px;
-      text-transform: uppercase;
-      margin: 0 0 11px
-    }
-
-    .current-lesson {
-      border: 1px solid rgba(178, 152, 255, .25);
-      background: linear-gradient(125deg, rgba(127, 87, 226, .24), rgba(80, 66, 160, .13));
-      padding: 14px 15px;
-      border-radius: 14px;
-      margin: 0 3px 26px
-    }
-
-    .current-lesson .eyebrow {
-      font-size: 11px;
-      color: #cfbbff;
-      font-weight: 800;
-      letter-spacing: .6px;
-      text-transform: uppercase
-    }
-
-    .current-lesson strong {
-      display: block;
-      color: white;
-      font-size: 15px;
-      line-height: 1.4;
-      margin-top: 4px
-    }
-
-    .current-lesson span:last-child {
-      display: block;
-      font-size: 11px;
-      color: #bbc5dd;
-      margin-top: 5px
-    }
-
-    .side-nav {
-      list-style: none;
-      padding: 0;
-      margin: 0
-    }
-
-    .side-nav a {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: #c4cedf;
-      font-size: 12.5px;
-      font-weight: 600;
-      line-height: 1.4;
-      border-radius: 10px;
-      padding: 11px 10px;
-      margin: 3px 0;
-      transition: background .2s, color .2s
-    }
-
-    .side-nav a:hover {
-      background: rgba(255, 255, 255, .07);
-      color: white
-    }
-
-    .side-nav a.active {
-      background: linear-gradient(90deg, rgba(147, 103, 241, .27), rgba(147, 103, 241, .10));
-      color: white;
-      box-shadow: inset 3px 0 #b79aff
-    }
-
-    .nav-num {
-      flex: none;
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      display: grid;
-      place-items: center;
-      background: rgba(255, 255, 255, .07);
-      font-weight: 800;
-      font-size: 11px;
-      color: #becaef
-    }
-
-    .side-nav a.active .nav-num {
-      background: #a78bfa;
-      color: #1e1744
-    }
-
-    .sidebar-foot {
-      border-top: 1px solid rgba(255, 255, 255, .08);
-      padding: 16px 20px 21px;
-      font-size: 11px;
-      line-height: 1.8;
-      color: #aab8cf
-    }
-
-    .sidebar-foot strong {
-      color: #ecedfb
-    }
-
-    .main {
-      margin-left: var(--sidebar-width);
-      min-width: 0;
-      padding: 30px clamp(20px, 4.6vw, 66px) 70px
-    }
-
-    .content {
-      max-width: 1120px;
-      margin: 0 auto
-    }
-
-    .breadcrumbs {
-      font-size: 12.5px;
-      color: #6c7990;
-      font-weight: 600;
-      margin: 2px 0 20px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap
-    }
-
-    .breadcrumbs a {
-      text-decoration: none;
-      color: #6253a7
-    }
-
-    .breadcrumbs .sep {
-      color: #afb6c6
-    }
-
-    .hero {
-      color: white;
-      background: linear-gradient(112deg, #4934b5 0%, #7451d2 52%, #ad72ed 100%);
-      position: relative;
-      overflow: hidden;
-      border-radius: 24px;
-      padding: clamp(28px, 4.2vw, 54px);
-      box-shadow: 0 16px 35px rgba(82, 58, 187, .17);
-      margin-bottom: 27px
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      width: 310px;
-      height: 310px;
-      border: 2px solid rgba(255, 255, 255, .13);
-      border-radius: 50%;
-      right: -85px;
-      top: -150px
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      width: 235px;
-      height: 235px;
-      background: rgba(255, 255, 255, .055);
-      border-radius: 50%;
-      right: 50px;
-      bottom: -170px
-    }
-
-    .hero>* {
-      position: relative;
-      z-index: 1
-    }
-
-    .badges {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 17px
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11.5px;
-      font-weight: 750;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, .18);
-      border: 1px solid rgba(255, 255, 255, .22)
-    }
-
-    .hero h1 {
-      font-size: clamp(30px, 4.3vw, 53px);
-      line-height: 1.15;
-      letter-spacing: -1.5px;
-      margin: 0 0 16px;
-      color: white
-    }
-
-    .hero p {
-      font-size: clamp(14px, 1.65vw, 17px);
-      max-width: 780px;
-      color: #f4eefe;
-      margin: 0;
-      line-height: 1.8
-    }
-
-    .hero-meta {
-      margin-top: 23px;
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-      color: #f5ebff
-    }
-
-    .hero-meta span {
-      display: inline-flex;
-      gap: 6px;
-      align-items: center
-    }
-
-    .notice-intro {
-      background: white;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 21px 25px;
-      margin-bottom: 27px;
-      box-shadow: var(--shadow)
-    }
-
-    .notice-intro strong {
-      color: #4b379a
-    }
-
-    .lesson-section {
-      background: white;
-      border: 1px solid #e8eaf0;
-      border-radius: var(--radius);
-      padding: clamp(22px, 3.4vw, 39px);
-      margin: 0 0 28px;
-      box-shadow: var(--shadow);
-      scroll-margin-top: 25px
-    }
-
-    .section-top {
-      display: flex;
-      gap: 15px;
-      align-items: flex-start;
-      padding-bottom: 17px;
-      border-bottom: 1px solid #e9edf5;
-      margin-bottom: 23px
-    }
-
-    .section-icon {
-      height: 50px;
-      width: 50px;
-      border-radius: 15px;
-      background: linear-gradient(145deg, #ebe6ff, #f5e9ff);
-      display: grid;
-      place-items: center;
-      font-size: 24px;
-      flex: none
-    }
-
-    .section-top small {
-      display: block;
-      color: #7e62bd;
-      font-size: 11px;
-      letter-spacing: 1.1px;
-      text-transform: uppercase;
-      font-weight: 800;
-      margin: 1px 0 2px
-    }
-
-    h2 {
-      color: #17243c;
-      line-height: 1.3;
-      font-size: clamp(22px, 2.5vw, 29px);
-      margin: 0;
-      letter-spacing: -.65px
-    }
-
-    h3 {
-      font-size: 19px;
-      line-height: 1.4;
-      margin: 27px 0 10px;
-      color: #31256e;
-      letter-spacing: -.25px
-    }
-
-    h4 {
-      font-size: 16px;
-      line-height: 1.45;
-      margin: 19px 0 8px;
-      color: #243451
-    }
-
-    p {
-      margin: 11px 0 16px
-    }
-
-    ul,
-    ol {
-      padding-left: 23px;
-      margin: 12px 0 20px
-    }
-
-    li {
-      padding-left: 3px;
-      margin: 5px 0
-    }
-
-    li::marker {
-      color: #8b5bd8;
-      font-weight: 700
-    }
-
-    strong {
-      font-weight: 750
-    }
-
-    em {
-      color: #475569
-    }
-
-    .definition {
-      margin: 19px 0;
-      background: #f3efff;
-      border: 1px solid #e4d8ff;
-      border-left: 5px solid #8a62e7;
-      border-radius: 12px;
-      padding: 17px 20px
-    }
-
-    .definition .callout-title {
-      color: #6240ae;
-      font-size: 12px;
-      font-weight: 850;
-      text-transform: uppercase;
-      letter-spacing: .7px;
-      margin-bottom: 5px
-    }
-
-    .definition p,
-    .tip p,
-    .warning p,
-    .example p {
-      margin: 5px 0 0
-    }
-
-    .tip {
-      background: #eafaf1;
-      border: 1px solid #bdebd1;
-      border-left: 5px solid #25aa6a;
-      padding: 16px 19px;
-      border-radius: 12px;
-      margin: 19px 0
-    }
-
-    .tip strong {
-      color: #11653e
-    }
-
-    .warning {
-      background: #fff8e6;
-      border: 1px solid #f5df9e;
-      border-left: 5px solid #e8ad2b;
-      padding: 16px 19px;
-      border-radius: 12px;
-      margin: 20px 0
-    }
-
-    .warning strong {
-      color: #94600c
-    }
-
-    .example {
-      background: #f0fafb;
-      border: 1px solid #c9e9ed;
-      padding: 18px 20px;
-      border-radius: 13px;
-      margin: 19px 0
-    }
-
-    .example strong {
-      color: #146474
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin: 20px 0
-    }
-
-    .cards.three {
-      grid-template-columns: repeat(3, minmax(0, 1fr))
-    }
-
-    .mini-card {
-      border: 1px solid #e2e8f0;
-      padding: 18px;
-      border-radius: 15px;
-      background: #f8fafc
-    }
-
-    .mini-card h4 {
-      margin: 0 0 7px;
-      color: #2b285f;
-      display: flex;
-      align-items: center;
-      gap: 8px
-    }
-
-    .mini-card p {
-      margin: 0;
-      font-size: 13.5px;
-      line-height: 1.7;
-      color: #475569
-    }
-
-    .mini-card.purple {
-      background: #f6f1ff;
-      border-color: #e7d7ff
-    }
-
-    .mini-card.blue {
-      background: #eef6ff;
-      border-color: #d1e5ff
-    }
-
-    .mini-card.green {
-      background: #ecfbf3;
-      border-color: #c9efd9
-    }
-
-    .mini-card.peach {
-      background: #fff3ed;
-      border-color: #ffddc8
-    }
-
-    .mini-card.yellow {
-      background: #fffbed;
-      border-color: #fae9b7
-    }
-
-    .mini-card.cyan {
-      background: #edfbfc;
-      border-color: #c6edf2
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid #e5eaf3;
-      border-radius: 13px;
-      margin: 17px 0 22px
-    }
-
-    table {
-      border-collapse: collapse;
-      width: 100%;
-      min-width: 555px;
-      font-size: 13.5px;
-      line-height: 1.55
-    }
-
-    thead {
-      background: #ede9ff;
-      color: #483498
-    }
-
-    th {
-      text-align: left;
-      padding: 13px 15px;
-      font-size: 12.5px;
-      font-weight: 800
-    }
-
-    td {
-      padding: 12px 15px;
-      vertical-align: top;
-      border-top: 1px solid #e7ebf4
-    }
-
-    tbody tr:nth-child(even) {
-      background: #fafbff
-    }
-
-    td:first-child {
-      font-weight: 650;
-      color: #30435a
-    }
-
-    .rule {
-      background: #162238;
-      color: #e9edff;
-      padding: 19px 23px;
-      border-radius: 13px;
-      overflow: auto;
-      font: 13px/1.9 ui-monospace, SFMono-Regular, Consolas, monospace;
-      white-space: pre-wrap;
-      margin: 14px 0
-    }
-
-    .rule .purple-text {
-      color: #c5a5ff
-    }
-
-    .rule .green-text {
-      color: #93e0b1
-    }
-
-    .diagram {
-      background: #fbfcff;
-      border: 1px solid #e1e5f0;
-      border-radius: 17px;
-      padding: 22px;
-      margin: 22px 0;
-      text-align: center
-    }
-
-    .diagram-label {
-      font-size: 12px;
-      letter-spacing: .6px;
-      text-transform: uppercase;
-      font-weight: 850;
-      color: #7a68aa;
-      margin: 0 0 16px
-    }
-
-    .flow-vertical {
-      display: grid;
-      justify-items: center;
-      gap: 7px
-    }
-
-    .flow-node {
-      padding: 12px 19px;
-      border-radius: 11px;
-      border: 1px solid #d5d9e9;
-      background: #fff;
-      max-width: 100%;
-      min-width: 210px;
-      font-size: 13.5px;
-      line-height: 1.45;
-      text-align: center;
-      font-weight: 700
-    }
-
-    .flow-node small {
-      display: block;
-      color: #64748b;
-      font-weight: 500;
-      font-size: 11.5px;
-      margin-top: 3px
-    }
-
-    .flow-node.purple {
-      background: #f0eaff;
-      border-color: #d6c5ff;
-      color: #5235ab
-    }
-
-    .flow-node.blue {
-      background: #eaf3ff;
-      border-color: #c8dffc;
-      color: #245da4
-    }
-
-    .flow-node.green {
-      background: #e9f9ef;
-      border-color: #b9e8ca;
-      color: #126b3e
-    }
-
-    .flow-node.yellow {
-      background: #fff8e5;
-      border-color: #f5df9e;
-      color: #97620a
-    }
-
-    .down-arrow {
-      font-size: 22px;
-      line-height: 1;
-      color: #9183b4
-    }
-
-    .flow-split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
-      width: 100%;
-      max-width: 600px
-    }
-
-    .flow-split .branch {
-      border-radius: 12px;
-      padding: 13px;
-      border: 1px solid #e0e8ee;
-      text-align: center
-    }
-
-    .flow-split .branch.yes {
-      background: #ecfbf3;
-      border-color: #b9e8ca
-    }
-
-    .flow-split .branch.no {
-      background: #fff0ef;
-      border-color: #f3c6c1
-    }
-
-    .branch .answer {
-      font-weight: 900;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      display: block;
-      margin: 0 0 4px
-    }
-
-    .branch p {
-      font-size: 12.5px;
-      margin: 5px 0
-    }
-
-    .schema {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 15px;
-      align-items: center;
-      max-width: 700px;
-      margin: 0 auto
-    }
-
-    .schema-mid {
-      grid-column: 1/-1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px
-    }
-
-    .schema .flow-node {
-      min-width: 0;
-      width: 100%
-    }
-
-    .schema .join {
-      grid-column: 1/-1;
-      display: grid;
-      justify-items: center;
-      gap: 7px
-    }
-
-    .dfd-figure {
-      overflow: auto;
-      background: #fff;
-      border: 1px solid #e1e5ee;
-      border-radius: 16px;
-      margin: 22px 0;
-      padding: 14px
-    }
-
-    .dfd-figure svg {
-      display: block;
-      min-width: 650px;
-      width: 100%;
-      height: auto
-    }
-
-    .dfd-legend {
-      display: flex;
-      gap: 15px;
-      flex-wrap: wrap;
-      font-size: 12px;
-      color: #6b7280;
-      margin: 10px 4px 5px
-    }
-
-    .dfd-legend span {
-      display: flex;
-      align-items: center;
-      gap: 6px
-    }
-
-    .swatch {
-      width: 13px;
-      height: 13px;
-      border-radius: 3px;
-      border: 1px solid #999
-    }
-
-    .steps {
-      list-style: none;
-      counter-reset: steps;
-      padding: 0;
-      display: grid;
-      gap: 12px;
-      margin: 18px 0
-    }
-
-    .steps li {
-      counter-increment: steps;
-      position: relative;
-      margin: 0;
-      padding: 14px 15px 14px 60px;
-      background: #f8f9fd;
-      border: 1px solid #e9ecf4;
-      border-radius: 12px;
-      min-height: 58px
-    }
-
-    .steps li::before {
-      content: counter(steps);
-      position: absolute;
-      left: 15px;
-      top: 15px;
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      color: white;
-      background: #7852d8;
-      display: grid;
-      place-items: center;
-      font-size: 13px;
-      font-weight: 800
-    }
-
-    .steps li strong {
-      display: block;
-      color: #293757
-    }
-
-    .steps li span {
-      font-size: 13.5px;
-      color: #5d697a
-    }
-
-    .comparison {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
-      margin: 15px 0
-    }
-
-    .comparison>.mini-card {
-      height: 100%
-    }
-
-    .activity-header {
-      background: linear-gradient(100deg, #44309d, #845fe0);
-      padding: 21px 24px;
-      border-radius: 15px;
-      color: white;
-      margin: 18px 0 24px
-    }
-
-    .activity-header strong {
-      font-size: 19px
-    }
-
-    .activity-header p {
-      color: #efeaff;
-      margin: 6px 0 0;
-      font-size: 14px
-    }
-
-    .subdivider {
-      border: 0;
-      border-top: 1px solid #e7eaf2;
-      margin: 30px 0
-    }
-
-    .bottom-nav {
-      display: flex;
-      gap: 14px;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      margin: 35px 0 15px
-    }
-
-    .bottom-nav a {
-      background: white;
-      padding: 13px 18px;
-      border-radius: 12px;
-      text-decoration: none;
-      border: 1px solid #e2e8f0;
-      font-weight: 750;
-      font-size: 13px
-    }
-
-    .bottom-nav a:hover {
-      border-color: #ab93e9;
-      background: #f8f5ff
-    }
-
-    .page-foot {
-      text-align: center;
-      color: #8490a3;
-      font-size: 12px;
-      margin-top: 35px
-    }
-
-    .mobile-header {
-      display: none
-    }
-
-    .overlay {
-      display: none
-    }
-
-    .to-top {
-      position: fixed;
-      right: 24px;
-      bottom: 22px;
-      background: #704acf;
-      color: white;
-      border: 0;
-      width: 45px;
-      height: 45px;
-      border-radius: 14px;
-      box-shadow: 0 7px 22px rgba(80, 52, 180, .3);
-      font-size: 21px;
-      z-index: 40;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(9px);
-      transition: .2s
-    }
-
-    .to-top.visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0)
-    }
-
-    @media (max-width:1120px) {
-      .cards.three {
-        grid-template-columns: repeat(2, minmax(0, 1fr))
-      }
-    }
-
-    @media (max-width:900px) {
-      .sidebar {
-        transform: translateX(-100%);
-        transition: transform .25s ease;
-        top: 0;
-        z-index: 120
-      }
-
-      body.menu-open .sidebar {
-        transform: translateX(0)
-      }
-
-      .overlay {
-        display: block;
-        position: fixed;
-        inset: 0;
-        background: rgba(10, 17, 31, .58);
-        z-index: 110;
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity .25s, visibility .25s
-      }
-
-      body.menu-open .overlay {
-        opacity: 1;
-        visibility: visible
-      }
-
-      body.menu-open {
-        overflow: hidden
-      }
-
-      .mobile-header {
-        position: sticky;
-        top: 0;
-        z-index: 80;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        min-height: 61px;
-        padding: 9px 18px;
-        background: #111827;
-        color: white;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, .12)
-      }
-
-      .menu-toggle {
-        width: 42px;
-        height: 42px;
-        background: rgba(255, 255, 255, .09);
-        border: 1px solid rgba(255, 255, 255, .1);
-        color: white;
-        border-radius: 10px;
-        display: grid;
-        place-items: center;
-        font-size: 23px
-      }
-
-      .mobile-brand {
-        font-size: 15px;
-        font-weight: 800
-      }
-
-      .mobile-brand span {
-        display: block;
-        font-size: 10px;
-        font-weight: 500;
-        color: #b4bdd1;
-        line-height: 1.3
-      }
-
-      .main {
-        margin-left: 0;
-        padding: 22px 20px 60px
-      }
-
-      html {
-        scroll-padding-top: 80px
-      }
-
-      .lesson-section {
-        scroll-margin-top: 80px
-      }
-    }
-
-    @media (max-width:620px) {
-      body {
-        font-size: 14px;
-        line-height: 1.76
-      }
-
-      .main {
-        padding: 17px 12px 50px
-      }
-
-      .hero {
-        padding: 26px 21px;
-        border-radius: 18px
-      }
-
-      .hero h1 {
-        letter-spacing: -.75px;
-        font-size: 33px
-      }
-
-      .lesson-section {
-        padding: 22px 17px;
-        border-radius: 17px;
-        margin-bottom: 17px
-      }
-
-      .section-top {
-        gap: 12px
-      }
-
-      .section-icon {
-        width: 42px;
-        height: 42px;
-        font-size: 21px;
-        border-radius: 12px
-      }
-
-      h2 {
-        font-size: 21px
-      }
-
-      h3 {
-        font-size: 17px
-      }
-
-      .cards,
-      .cards.three,
-      .comparison {
-        grid-template-columns: 1fr
-      }
-
-      .notice-intro {
-        padding: 17px 19px
-      }
-
-      .flow-split {
-        gap: 7px
-      }
-
-      .flow-split .branch {
-        padding: 9px 7px
-      }
-
-      .flow-node {
-        min-width: 0
-      }
-
-      .diagram {
-        padding: 14px 10px
-      }
-
-      .schema {
-        gap: 8px
-      }
-
-      .hero-meta {
-        gap: 8px
-      }
-
-      .breadcrumbs {
-        font-size: 11px
-      }
-
-      .bottom-nav {
-        flex-direction: column
-      }
-
-      .bottom-nav a {
-        text-align: center
-      }
-
-      .to-top {
-        right: 13px;
-        bottom: 15px;
-        width: 42px;
-        height: 42px
-      }
-    }
-
-    @media (prefers-reduced-motion:reduce) {
-      html {
-        scroll-behavior: auto
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="#111827" name="theme-color" />
+    <meta
+      content="Tr.Sun Education – Edexcel International A Level IT, Topic 1.2: Storage Technologies."
+      name="description"
+    />
+    <title>Topic 1.2 – Storage Technologies | Tr.Sun Education</title>
+    <style>
+      :root {
+        --navy: #111827;
+        --navy-soft: #1d293b;
+        --purple: #6d4ed6;
+        --purple-deep: #4934b5;
+        --pink: #ad72ed;
+        --ink: #1e293b;
+        --muted: #64748b;
+        --line: #e2e8f0;
+        --page: #f4f6fb;
+        --white: #fff;
+        --radius: 20px;
+        --sidebar-width: 282px;
+        --shadow: 0 8px 30px rgba(31, 41, 55, 0.055);
       }
 
       *,
       *::before,
       *::after {
-        transition: none !important
-      }
-    }
-
-    @media print {
-
-      .sidebar,
-      .mobile-header,
-      .overlay,
-      .reading-progress,
-      .to-top,
-      .bottom-nav {
-        display: none !important
+        box-sizing: border-box;
       }
 
-      .main {
-        margin: 0;
-        padding: 0
-      }
-
-      .hero {
-        box-shadow: none
-      }
-
-      .lesson-section {
-        break-inside: avoid;
-        box-shadow: none
-      }
-
-      .table-wrap {
-        overflow: visible
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 28px;
       }
 
       body {
-        background: white
+        margin: 0;
+        background: var(--page);
+        color: var(--ink);
+        font:
+          16px/1.75 system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
       }
 
       a {
-        color: inherit
+        color: #5f40c7;
       }
-    }
 
-    .lesson-navigation {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 24px 0 10px;
-    }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #c5b6ff;
+        outline-offset: 3px;
+      }
 
-    .lesson-navigation a {
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 18px;
-      border-radius: 11px;
-      font-size: 13px;
-      font-weight: 750;
-      color: #5a38c3;
-      background: #f2edff;
-      border: 1px solid #e0d4ff;
-    }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
 
-    .lesson-navigation a:hover {
-      background: #e8deff;
-    }
+      .reading-progress {
+        position: fixed;
+        inset: 0 auto auto 0;
+        height: 4px;
+        width: 0;
+        background: linear-gradient(90deg, #a78bfa, #ec8bd3);
+        z-index: 200;
+        transition: width 0.1s;
+      }
 
-    .page-footer {
-      padding: 25px 15px;
-      text-align: center;
-      color: #8995aa;
-      font-size: 12px;
-    }
+      .sidebar {
+        position: fixed;
+        z-index: 100;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: var(--sidebar-width);
+        background: var(--navy);
+        color: #d7def0;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 4px 0 18px rgba(15, 23, 42, 0.1);
+      }
 
-    .page-footer p {
-      margin: 4px;
-    }
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 26px 21px 23px;
+        text-decoration: none;
+        color: white;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
 
-  
-    /* Empty lesson placeholder; design retained from the approved Tr.Sun Education lesson template. */
-    .placeholder { text-align:center; padding:clamp(30px,6vw,75px) 15px; border:2px dashed #ddd5f2; border-radius:16px; background:#faf9ff; }
-    .placeholder-symbol {display:grid;place-items:center; width:80px;height:80px;margin:0 auto 14px; border-radius:23px; background:#eee7ff; font-size:37px;}
-    .placeholder h3 {margin:4px 0 6px; color:#4934b5; font-size:clamp(21px,3vw,27px);}
-    .placeholder p {color:#64748b; max-width:530px; margin:0 auto; font-size:14px;}
-    .lesson-navigation a.dashboard-link {background:#4934b5; color:white; border-color:#4934b5;}
-    .lesson-navigation a.dashboard-link:hover {background:#34218c;}
-    .edit-anchor {min-height:14px;}
-  </style>
-</head>
-<body>
-<div aria-label="Reading progress" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="reading-progress" id="readingProgress" role="progressbar"></div>
-<header class="mobile-header">
-<button aria-controls="sidebar" aria-expanded="false" aria-label="Open lesson navigation" class="menu-toggle" id="menuToggle" type="button">☰</button>
-<div class="mobile-brand">Tr.Sun Education<span>Learn · Explore · Achieve</span></div>
-</header>
-<div aria-hidden="true" class="overlay" id="overlay"></div>
-<aside aria-label="Lesson navigation" class="sidebar" id="sidebar">
-<a aria-label="Tr.Sun Education Topic 1 dashboard" class="brand" href="topic-01.html">
-<div aria-hidden="true" class="brand-logo"><svg aria-hidden="true" fill="none" height="33" viewbox="0 0 40 40" width="33" xmlns="http://www.w3.org/2000/svg"><path d="M4 15.5 20 8l16 7.5L20 23 4 15.5Z" stroke="white" stroke-linejoin="round" stroke-width="2.4"></path><path d="M11 19.5V26c5.3 4.3 12.7 4.3 18 0v-6.5" stroke="white" stroke-linecap="round" stroke-width="2.4"></path><path d="M35.5 17v11" stroke="white" stroke-linecap="round" stroke-width="2.4"></path><circle cx="35.5" cy="30" fill="white" r="2"></circle></svg></div>
-<div><span class="brand-title">Tr.Sun Education</span><span class="brand-tagline">Learn · Explore · Achieve</span></div>
-</a>
-<div class="sidebar-scroll">
-<p class="sidebar-label">Current lesson</p>
-<div class="current-lesson"><span class="eyebrow">Topic 1 · Unit 1</span><strong>1.2 – Storage Technologies</strong><span>Edexcel IAL Information Technology</span></div>
-<p class="sidebar-label">On this page</p>
-<nav aria-label="Section navigation"><ol class="side-nav">
-<li><a class="active" href="#section-1"><span class="nav-num">01</span>Lesson content</a></li>
-</ol></nav>
-<p class="sidebar-label" style="margin-top:28px">Topic navigation</p>
-<div style="padding:0 9px"><a href="topic-01.html" style="display:block;padding:10px 12px;border:1px solid rgba(178,152,255,.25);border-radius:10px;color:#e5daff;text-decoration:none;font-size:12.5px;font-weight:750">← Topic 1 dashboard</a></div>
-</div>
-<div class="sidebar-foot">Edexcel International A Level IT<br/><strong>Created by Tr. Sun</strong><br/>© Tr.Sun Education</div>
-</aside>
-<main class="main" id="mainContent"><div class="content">
-<div class="breadcrumbs"><a href="index.html">Home</a><span class="sep">›</span><a href="topic-01.html">Topic 1</a><span class="sep">›</span><span>1.2 Storage Technologies</span></div>
-<section aria-labelledby="pageTitle" class="hero">
-<div class="badges"><span class="badge">🎓 AS Level</span><span class="badge">📘 Unit 1</span><span class="badge">Topic 1.2</span></div>
-<h1 id="pageTitle">Storage Technologies</h1>
-<p>Topic 1 · Hardware and Software</p>
-<div class="hero-meta"><span>💾 Hardware and Devices</span><span>📝 Lesson page template</span></div>
-</section>
-<div class="notice-intro"><strong>Lesson 1.2: </strong>This page is reserved for future lesson notes.</div>
-<section class="lesson-section" id="section-1">
-<div class="section-top"><div class="section-icon">💾</div><div><small>Section 01</small><h2>Lesson Content</h2></div></div>
-<!-- START LESSON NOTES: Replace the placeholder below with the complete notes for Topic 1.2. -->
-<div class="edit-anchor" id="lessonContent">
-<div class="placeholder">
-<div aria-hidden="true" class="placeholder-symbol">📖</div>
-<h3>Coming Soon</h3>
-<p>Lesson notes for Topic 1.2 will be added here.</p>
-</div>
-</div>
-<!-- END LESSON NOTES -->
-</section>
-<nav aria-label="Other lessons" class="lesson-navigation"><a href="topic-01-01.html">← Lesson 1.1</a><a class="dashboard-link" href="topic-01.html">Topic 1 Dashboard</a><a href="topic-01-03.html">Lesson 1.3 →</a></nav>
-<footer class="page-footer"><strong>Tr.Sun Education</strong><p>Edexcel International A Level IT</p><p>Created by <strong>Tr. Sun</strong></p></footer>
-</div></main>
-<button aria-label="Back to top" class="to-top" id="toTop" title="Back to top" type="button">↑</button>
-<script>
-    (() => {
-      'use strict';
-      const body = document.body;
-      const menuButton = document.getElementById('menuToggle');
-      const overlay = document.getElementById('overlay');
-      const sidebar = document.getElementById('sidebar');
-      const progress = document.getElementById('readingProgress');
-      const toTop = document.getElementById('toTop');
-      const links = [...document.querySelectorAll('.side-nav a')];
-      const sections = [...document.querySelectorAll('.lesson-section')];
-      let lastFocus = null;
-      function setMenu(open) {
-        body.classList.toggle('menu-open', open);
-        menuButton.setAttribute('aria-expanded', String(open));
-        menuButton.setAttribute('aria-label', open ? 'Close lesson navigation' : 'Open lesson navigation');
-        if (open) {
-          lastFocus = document.activeElement;
-          sidebar.querySelector('.side-nav a')?.focus();
-        } else if (lastFocus && window.innerWidth <= 900) {
-          menuButton.focus();
+      .brand-logo {
+        width: 47px;
+        height: 47px;
+        flex: none;
+        display: grid;
+        place-items: center;
+        border-radius: 13px;
+        background: linear-gradient(140deg, #7356dc, #b976f0);
+        box-shadow: 0 7px 22px rgba(136, 93, 238, 0.22);
+      }
+
+      .brand-title {
+        display: block;
+        font-size: 17px;
+        letter-spacing: -0.35px;
+        font-weight: 800;
+        line-height: 1.25;
+      }
+
+      .brand-tagline {
+        display: block;
+        margin-top: 3px;
+        color: #bdc6dd;
+        font-size: 11px;
+        letter-spacing: 0.2px;
+      }
+
+      .sidebar-scroll {
+        padding: 23px 14px 19px;
+        overflow-y: auto;
+        flex: 1;
+        scrollbar-color: #475569 transparent;
+        scrollbar-width: thin;
+      }
+
+      .sidebar-label {
+        padding: 0 10px;
+        font-size: 11px;
+        color: #93a5c3;
+        font-weight: 800;
+        letter-spacing: 1.25px;
+        text-transform: uppercase;
+        margin: 0 0 11px;
+      }
+
+      .current-lesson {
+        border: 1px solid rgba(178, 152, 255, 0.25);
+        background: linear-gradient(
+          125deg,
+          rgba(127, 87, 226, 0.24),
+          rgba(80, 66, 160, 0.13)
+        );
+        padding: 14px 15px;
+        border-radius: 14px;
+        margin: 0 3px 26px;
+      }
+
+      .current-lesson .eyebrow {
+        font-size: 11px;
+        color: #cfbbff;
+        font-weight: 800;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+      }
+
+      .current-lesson strong {
+        display: block;
+        color: white;
+        font-size: 15px;
+        line-height: 1.4;
+        margin-top: 4px;
+      }
+
+      .current-lesson span:last-child {
+        display: block;
+        font-size: 11px;
+        color: #bbc5dd;
+        margin-top: 5px;
+      }
+
+      .side-nav {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .side-nav a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: #c4cedf;
+        font-size: 12.5px;
+        font-weight: 600;
+        line-height: 1.4;
+        border-radius: 10px;
+        padding: 11px 10px;
+        margin: 3px 0;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+
+      .side-nav a:hover {
+        background: rgba(255, 255, 255, 0.07);
+        color: white;
+      }
+
+      .side-nav a.active {
+        background: linear-gradient(
+          90deg,
+          rgba(147, 103, 241, 0.27),
+          rgba(147, 103, 241, 0.1)
+        );
+        color: white;
+        box-shadow: inset 3px 0 #b79aff;
+      }
+
+      .nav-num {
+        flex: none;
+        width: 24px;
+        height: 24px;
+        border-radius: 7px;
+        display: grid;
+        place-items: center;
+        background: rgba(255, 255, 255, 0.07);
+        font-weight: 800;
+        font-size: 11px;
+        color: #becaef;
+      }
+
+      .side-nav a.active .nav-num {
+        background: #a78bfa;
+        color: #1e1744;
+      }
+
+      .sidebar-foot {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 16px 20px 21px;
+        font-size: 11px;
+        line-height: 1.8;
+        color: #aab8cf;
+      }
+
+      .sidebar-foot strong {
+        color: #ecedfb;
+      }
+
+      .main {
+        margin-left: var(--sidebar-width);
+        min-width: 0;
+        padding: 30px clamp(20px, 4.6vw, 66px) 70px;
+      }
+
+      .content {
+        max-width: 1120px;
+        margin: 0 auto;
+      }
+
+      .breadcrumbs {
+        font-size: 12.5px;
+        color: #6c7990;
+        font-weight: 600;
+        margin: 2px 0 20px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .breadcrumbs a {
+        text-decoration: none;
+        color: #6253a7;
+      }
+
+      .breadcrumbs .sep {
+        color: #afb6c6;
+      }
+
+      .hero {
+        color: white;
+        background: linear-gradient(
+          112deg,
+          #4934b5 0%,
+          #7451d2 52%,
+          #ad72ed 100%
+        );
+        position: relative;
+        overflow: hidden;
+        border-radius: 24px;
+        padding: clamp(28px, 4.2vw, 54px);
+        box-shadow: 0 16px 35px rgba(82, 58, 187, 0.17);
+        margin-bottom: 27px;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        width: 310px;
+        height: 310px;
+        border: 2px solid rgba(255, 255, 255, 0.13);
+        border-radius: 50%;
+        right: -85px;
+        top: -150px;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        width: 235px;
+        height: 235px;
+        background: rgba(255, 255, 255, 0.055);
+        border-radius: 50%;
+        right: 50px;
+        bottom: -170px;
+      }
+
+      .hero > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .badges {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 17px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 11.5px;
+        font-weight: 750;
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+      }
+
+      .hero h1 {
+        font-size: clamp(30px, 4.3vw, 53px);
+        line-height: 1.15;
+        letter-spacing: -1.5px;
+        margin: 0 0 16px;
+        color: white;
+      }
+
+      .hero p {
+        font-size: clamp(14px, 1.65vw, 17px);
+        max-width: 780px;
+        color: #f4eefe;
+        margin: 0;
+        line-height: 1.8;
+      }
+
+      .hero-meta {
+        margin-top: 23px;
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 12.5px;
+        color: #f5ebff;
+      }
+
+      .hero-meta span {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+      }
+
+      .notice-intro {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 21px 25px;
+        margin-bottom: 27px;
+        box-shadow: var(--shadow);
+      }
+
+      .notice-intro strong {
+        color: #4b379a;
+      }
+
+      .lesson-section {
+        background: white;
+        border: 1px solid #e8eaf0;
+        border-radius: var(--radius);
+        padding: clamp(22px, 3.4vw, 39px);
+        margin: 0 0 28px;
+        box-shadow: var(--shadow);
+        scroll-margin-top: 25px;
+      }
+
+      .section-top {
+        display: flex;
+        gap: 15px;
+        align-items: flex-start;
+        padding-bottom: 17px;
+        border-bottom: 1px solid #e9edf5;
+        margin-bottom: 23px;
+      }
+
+      .section-icon {
+        height: 50px;
+        width: 50px;
+        border-radius: 15px;
+        background: linear-gradient(145deg, #ebe6ff, #f5e9ff);
+        display: grid;
+        place-items: center;
+        font-size: 24px;
+        flex: none;
+      }
+
+      .section-top small {
+        display: block;
+        color: #7e62bd;
+        font-size: 11px;
+        letter-spacing: 1.1px;
+        text-transform: uppercase;
+        font-weight: 800;
+        margin: 1px 0 2px;
+      }
+
+      h2 {
+        color: #17243c;
+        line-height: 1.3;
+        font-size: clamp(22px, 2.5vw, 29px);
+        margin: 0;
+        letter-spacing: -0.65px;
+      }
+
+      h3 {
+        font-size: 19px;
+        line-height: 1.4;
+        margin: 27px 0 10px;
+        color: #31256e;
+        letter-spacing: -0.25px;
+      }
+
+      h4 {
+        font-size: 16px;
+        line-height: 1.45;
+        margin: 19px 0 8px;
+        color: #243451;
+      }
+
+      p {
+        margin: 11px 0 16px;
+      }
+
+      ul,
+      ol {
+        padding-left: 23px;
+        margin: 12px 0 20px;
+      }
+
+      li {
+        padding-left: 3px;
+        margin: 5px 0;
+      }
+
+      li::marker {
+        color: #8b5bd8;
+        font-weight: 700;
+      }
+
+      strong {
+        font-weight: 750;
+      }
+
+      em {
+        color: #475569;
+      }
+
+      .definition {
+        margin: 19px 0;
+        background: #f3efff;
+        border: 1px solid #e4d8ff;
+        border-left: 5px solid #8a62e7;
+        border-radius: 12px;
+        padding: 17px 20px;
+      }
+
+      .definition .callout-title {
+        color: #6240ae;
+        font-size: 12px;
+        font-weight: 850;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        margin-bottom: 5px;
+      }
+
+      .definition p,
+      .tip p,
+      .warning p,
+      .example p {
+        margin: 5px 0 0;
+      }
+
+      .tip {
+        background: #eafaf1;
+        border: 1px solid #bdebd1;
+        border-left: 5px solid #25aa6a;
+        padding: 16px 19px;
+        border-radius: 12px;
+        margin: 19px 0;
+      }
+
+      .tip strong {
+        color: #11653e;
+      }
+
+      .warning {
+        background: #fff8e6;
+        border: 1px solid #f5df9e;
+        border-left: 5px solid #e8ad2b;
+        padding: 16px 19px;
+        border-radius: 12px;
+        margin: 20px 0;
+      }
+
+      .warning strong {
+        color: #94600c;
+      }
+
+      .example {
+        background: #f0fafb;
+        border: 1px solid #c9e9ed;
+        padding: 18px 20px;
+        border-radius: 13px;
+        margin: 19px 0;
+      }
+
+      .example strong {
+        color: #146474;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin: 20px 0;
+      }
+
+      .cards.three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .mini-card {
+        border: 1px solid #e2e8f0;
+        padding: 18px;
+        border-radius: 15px;
+        background: #f8fafc;
+      }
+
+      .mini-card h4 {
+        margin: 0 0 7px;
+        color: #2b285f;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .mini-card p {
+        margin: 0;
+        font-size: 13.5px;
+        line-height: 1.7;
+        color: #475569;
+      }
+
+      .mini-card.purple {
+        background: #f6f1ff;
+        border-color: #e7d7ff;
+      }
+
+      .mini-card.blue {
+        background: #eef6ff;
+        border-color: #d1e5ff;
+      }
+
+      .mini-card.green {
+        background: #ecfbf3;
+        border-color: #c9efd9;
+      }
+
+      .mini-card.peach {
+        background: #fff3ed;
+        border-color: #ffddc8;
+      }
+
+      .mini-card.yellow {
+        background: #fffbed;
+        border-color: #fae9b7;
+      }
+
+      .mini-card.cyan {
+        background: #edfbfc;
+        border-color: #c6edf2;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid #e5eaf3;
+        border-radius: 13px;
+        margin: 17px 0 22px;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        min-width: 555px;
+        font-size: 13.5px;
+        line-height: 1.55;
+      }
+
+      thead {
+        background: #ede9ff;
+        color: #483498;
+      }
+
+      th {
+        text-align: left;
+        padding: 13px 15px;
+        font-size: 12.5px;
+        font-weight: 800;
+      }
+
+      td {
+        padding: 12px 15px;
+        vertical-align: top;
+        border-top: 1px solid #e7ebf4;
+      }
+
+      tbody tr:nth-child(even) {
+        background: #fafbff;
+      }
+
+      td:first-child {
+        font-weight: 650;
+        color: #30435a;
+      }
+
+      .rule {
+        background: #162238;
+        color: #e9edff;
+        padding: 19px 23px;
+        border-radius: 13px;
+        overflow: auto;
+        font:
+          13px/1.9 ui-monospace,
+          SFMono-Regular,
+          Consolas,
+          monospace;
+        white-space: pre-wrap;
+        margin: 14px 0;
+      }
+
+      .rule .purple-text {
+        color: #c5a5ff;
+      }
+
+      .rule .green-text {
+        color: #93e0b1;
+      }
+
+      .diagram {
+        background: #fbfcff;
+        border: 1px solid #e1e5f0;
+        border-radius: 17px;
+        padding: 22px;
+        margin: 22px 0;
+        text-align: center;
+      }
+
+      .diagram-label {
+        font-size: 12px;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        font-weight: 850;
+        color: #7a68aa;
+        margin: 0 0 16px;
+      }
+
+      .flow-vertical {
+        display: grid;
+        justify-items: center;
+        gap: 7px;
+      }
+
+      .flow-node {
+        padding: 12px 19px;
+        border-radius: 11px;
+        border: 1px solid #d5d9e9;
+        background: #fff;
+        max-width: 100%;
+        min-width: 210px;
+        font-size: 13.5px;
+        line-height: 1.45;
+        text-align: center;
+        font-weight: 700;
+      }
+
+      .flow-node small {
+        display: block;
+        color: #64748b;
+        font-weight: 500;
+        font-size: 11.5px;
+        margin-top: 3px;
+      }
+
+      .flow-node.purple {
+        background: #f0eaff;
+        border-color: #d6c5ff;
+        color: #5235ab;
+      }
+
+      .flow-node.blue {
+        background: #eaf3ff;
+        border-color: #c8dffc;
+        color: #245da4;
+      }
+
+      .flow-node.green {
+        background: #e9f9ef;
+        border-color: #b9e8ca;
+        color: #126b3e;
+      }
+
+      .flow-node.yellow {
+        background: #fff8e5;
+        border-color: #f5df9e;
+        color: #97620a;
+      }
+
+      .down-arrow {
+        font-size: 22px;
+        line-height: 1;
+        color: #9183b4;
+      }
+
+      .flow-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        width: 100%;
+        max-width: 600px;
+      }
+
+      .flow-split .branch {
+        border-radius: 12px;
+        padding: 13px;
+        border: 1px solid #e0e8ee;
+        text-align: center;
+      }
+
+      .flow-split .branch.yes {
+        background: #ecfbf3;
+        border-color: #b9e8ca;
+      }
+
+      .flow-split .branch.no {
+        background: #fff0ef;
+        border-color: #f3c6c1;
+      }
+
+      .branch .answer {
+        font-weight: 900;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: block;
+        margin: 0 0 4px;
+      }
+
+      .branch p {
+        font-size: 12.5px;
+        margin: 5px 0;
+      }
+
+      .schema {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 15px;
+        align-items: center;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      .schema-mid {
+        grid-column: 1/-1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .schema .flow-node {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .schema .join {
+        grid-column: 1/-1;
+        display: grid;
+        justify-items: center;
+        gap: 7px;
+      }
+
+      .dfd-figure {
+        overflow: auto;
+        background: #fff;
+        border: 1px solid #e1e5ee;
+        border-radius: 16px;
+        margin: 22px 0;
+        padding: 14px;
+      }
+
+      .dfd-figure svg {
+        display: block;
+        min-width: 650px;
+        width: 100%;
+        height: auto;
+      }
+
+      .dfd-legend {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        color: #6b7280;
+        margin: 10px 4px 5px;
+      }
+
+      .dfd-legend span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .swatch {
+        width: 13px;
+        height: 13px;
+        border-radius: 3px;
+        border: 1px solid #999;
+      }
+
+      .steps {
+        list-style: none;
+        counter-reset: steps;
+        padding: 0;
+        display: grid;
+        gap: 12px;
+        margin: 18px 0;
+      }
+
+      .steps li {
+        counter-increment: steps;
+        position: relative;
+        margin: 0;
+        padding: 14px 15px 14px 60px;
+        background: #f8f9fd;
+        border: 1px solid #e9ecf4;
+        border-radius: 12px;
+        min-height: 58px;
+      }
+
+      .steps li::before {
+        content: counter(steps);
+        position: absolute;
+        left: 15px;
+        top: 15px;
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        color: white;
+        background: #7852d8;
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .steps li strong {
+        display: block;
+        color: #293757;
+      }
+
+      .steps li span {
+        font-size: 13.5px;
+        color: #5d697a;
+      }
+
+      .comparison {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin: 15px 0;
+      }
+
+      .comparison > .mini-card {
+        height: 100%;
+      }
+
+      .activity-header {
+        background: linear-gradient(100deg, #44309d, #845fe0);
+        padding: 21px 24px;
+        border-radius: 15px;
+        color: white;
+        margin: 18px 0 24px;
+      }
+
+      .activity-header strong {
+        font-size: 19px;
+      }
+
+      .activity-header p {
+        color: #efeaff;
+        margin: 6px 0 0;
+        font-size: 14px;
+      }
+
+      .subdivider {
+        border: 0;
+        border-top: 1px solid #e7eaf2;
+        margin: 30px 0;
+      }
+
+      .bottom-nav {
+        display: flex;
+        gap: 14px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        margin: 35px 0 15px;
+      }
+
+      .bottom-nav a {
+        background: white;
+        padding: 13px 18px;
+        border-radius: 12px;
+        text-decoration: none;
+        border: 1px solid #e2e8f0;
+        font-weight: 750;
+        font-size: 13px;
+      }
+
+      .bottom-nav a:hover {
+        border-color: #ab93e9;
+        background: #f8f5ff;
+      }
+
+      .page-foot {
+        text-align: center;
+        color: #8490a3;
+        font-size: 12px;
+        margin-top: 35px;
+      }
+
+      .mobile-header {
+        display: none;
+      }
+
+      .overlay {
+        display: none;
+      }
+
+      .to-top {
+        position: fixed;
+        right: 24px;
+        bottom: 22px;
+        background: #704acf;
+        color: white;
+        border: 0;
+        width: 45px;
+        height: 45px;
+        border-radius: 14px;
+        box-shadow: 0 7px 22px rgba(80, 52, 180, 0.3);
+        font-size: 21px;
+        z-index: 40;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(9px);
+        transition: 0.2s;
+      }
+
+      .to-top.visible {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 1120px) {
+        .cards.three {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }
-      menuButton.addEventListener('click', () => setMenu(!body.classList.contains('menu-open')));
-      overlay.addEventListener('click', () => setMenu(false));
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && body.classList.contains('menu-open')) setMenu(false);
-      });
-      links.forEach(link => link.addEventListener('click', () => {
-        if (body.classList.contains('menu-open')) setMenu(false);
-      }));
-      window.addEventListener('resize', () => {
-        if (window.innerWidth > 900 && body.classList.contains('menu-open')) setMenu(false);
-      });
-      function updateScroll() {
-        const available = document.documentElement.scrollHeight - window.innerHeight;
-        const percent = available > 0 ? Math.min(100, Math.max(0, window.scrollY / available * 100)) : 100;
-        progress.style.width = percent.toFixed(2) + '%';
-        progress.setAttribute('aria-valuenow', Math.round(percent));
-        toTop.classList.toggle('visible', window.scrollY > 470);
-        let current = sections[0]?.id;
-        const threshold = window.innerWidth <= 900 ? 140 : 95;
-        for (const section of sections) {
-          if (section.getBoundingClientRect().top <= threshold) current = section.id;
+
+      @media (max-width: 900px) {
+        .sidebar {
+          transform: translateX(-100%);
+          transition: transform 0.25s ease;
+          top: 0;
+          z-index: 120;
         }
-        links.forEach(link => {
-          const active = link.hash === '#' + current;
-          link.classList.toggle('active', active);
-          if (active) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
+
+        body.menu-open .sidebar {
+          transform: translateX(0);
+        }
+
+        .overlay {
+          display: block;
+          position: fixed;
+          inset: 0;
+          background: rgba(10, 17, 31, 0.58);
+          z-index: 110;
+          opacity: 0;
+          visibility: hidden;
+          transition:
+            opacity 0.25s,
+            visibility 0.25s;
+        }
+
+        body.menu-open .overlay {
+          opacity: 1;
+          visibility: visible;
+        }
+
+        body.menu-open {
+          overflow: hidden;
+        }
+
+        .mobile-header {
+          position: sticky;
+          top: 0;
+          z-index: 80;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          min-height: 61px;
+          padding: 9px 18px;
+          background: #111827;
+          color: white;
+          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+        }
+
+        .menu-toggle {
+          width: 42px;
+          height: 42px;
+          background: rgba(255, 255, 255, 0.09);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          color: white;
+          border-radius: 10px;
+          display: grid;
+          place-items: center;
+          font-size: 23px;
+        }
+
+        .mobile-brand {
+          font-size: 15px;
+          font-weight: 800;
+        }
+
+        .mobile-brand span {
+          display: block;
+          font-size: 10px;
+          font-weight: 500;
+          color: #b4bdd1;
+          line-height: 1.3;
+        }
+
+        .main {
+          margin-left: 0;
+          padding: 22px 20px 60px;
+        }
+
+        html {
+          scroll-padding-top: 80px;
+        }
+
+        .lesson-section {
+          scroll-margin-top: 80px;
+        }
+      }
+
+      @media (max-width: 620px) {
+        body {
+          font-size: 14px;
+          line-height: 1.76;
+        }
+
+        .main {
+          padding: 17px 12px 50px;
+        }
+
+        .hero {
+          padding: 26px 21px;
+          border-radius: 18px;
+        }
+
+        .hero h1 {
+          letter-spacing: -0.75px;
+          font-size: 33px;
+        }
+
+        .lesson-section {
+          padding: 22px 17px;
+          border-radius: 17px;
+          margin-bottom: 17px;
+        }
+
+        .section-top {
+          gap: 12px;
+        }
+
+        .section-icon {
+          width: 42px;
+          height: 42px;
+          font-size: 21px;
+          border-radius: 12px;
+        }
+
+        h2 {
+          font-size: 21px;
+        }
+
+        h3 {
+          font-size: 17px;
+        }
+
+        .cards,
+        .cards.three,
+        .comparison {
+          grid-template-columns: 1fr;
+        }
+
+        .notice-intro {
+          padding: 17px 19px;
+        }
+
+        .flow-split {
+          gap: 7px;
+        }
+
+        .flow-split .branch {
+          padding: 9px 7px;
+        }
+
+        .flow-node {
+          min-width: 0;
+        }
+
+        .diagram {
+          padding: 14px 10px;
+        }
+
+        .schema {
+          gap: 8px;
+        }
+
+        .hero-meta {
+          gap: 8px;
+        }
+
+        .breadcrumbs {
+          font-size: 11px;
+        }
+
+        .bottom-nav {
+          flex-direction: column;
+        }
+
+        .bottom-nav a {
+          text-align: center;
+        }
+
+        .to-top {
+          right: 13px;
+          bottom: 15px;
+          width: 42px;
+          height: 42px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+        }
+      }
+
+      @media print {
+        .sidebar,
+        .mobile-header,
+        .overlay,
+        .reading-progress,
+        .to-top,
+        .bottom-nav {
+          display: none !important;
+        }
+
+        .main {
+          margin: 0;
+          padding: 0;
+        }
+
+        .hero {
+          box-shadow: none;
+        }
+
+        .lesson-section {
+          break-inside: avoid;
+          box-shadow: none;
+        }
+
+        .table-wrap {
+          overflow: visible;
+        }
+
+        body {
+          background: white;
+        }
+
+        a {
+          color: inherit;
+        }
+      }
+
+      .lesson-navigation {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 24px 0 10px;
+      }
+
+      .lesson-navigation a {
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 18px;
+        border-radius: 11px;
+        font-size: 13px;
+        font-weight: 750;
+        color: #5a38c3;
+        background: #f2edff;
+        border: 1px solid #e0d4ff;
+      }
+
+      .lesson-navigation a:hover {
+        background: #e8deff;
+      }
+
+      .page-footer {
+        padding: 25px 15px;
+        text-align: center;
+        color: #8995aa;
+        font-size: 12px;
+      }
+
+      .page-footer p {
+        margin: 4px;
+      }
+
+      /* Topic 1.2 components, styled to match the Topic 1.1 lesson template */
+      .lesson-overview {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin: 0 0 27px;
+      }
+      .lesson-overview .mini-card {
+        background: #fff;
+        border: 1px solid #e8eaf0;
+        border-radius: 15px;
+        padding: 17px 19px;
+        box-shadow: var(--shadow);
+      }
+      .lesson-overview .mini-card b {
+        display: block;
+        color: #4b379a;
+        margin-bottom: 5px;
+      }
+      .lesson-overview .mini-card span {
+        display: block;
+        color: #64748b;
+        font-size: 13px;
+        line-height: 1.55;
+      }
+      .device-grid,
+      .two-col,
+      .raid-cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin: 20px 0;
+      }
+      .device,
+      .feature-card,
+      .raid-card {
+        background: #fbfaff;
+        border: 1px solid #e8e2f7;
+        border-radius: 15px;
+        padding: 18px;
+      }
+      .device-icon {
+        width: 43px;
+        height: 43px;
+        display: grid;
+        place-items: center;
+        border-radius: 13px;
+        background: #eee8ff;
+        color: #6240ae;
+        font-size: 22px;
+        margin-bottom: 10px;
+      }
+      .device h3,
+      .feature-card h3,
+      .raid-card h3 {
+        margin: 5px 0 7px;
+        font-size: 16px;
+      }
+      .device p,
+      .feature-card p,
+      .raid-card p {
+        margin: 0;
+        font-size: 14px;
+        color: #596579;
+      }
+      .callout {
+        border-radius: 12px;
+        padding: 16px 19px;
+        margin: 19px 0;
+        border: 1px solid #e4d8ff;
+        border-left: 5px solid #8a62e7;
+        background: #f3efff;
+      }
+      .callout b {
+        color: #6240ae;
+      }
+      .callout p {
+        margin: 5px 0 0;
+      }
+      .callout.blue {
+        background: #eef5ff;
+        border-color: #d6e5ff;
+        border-left-color: #5287d8;
+      }
+      .callout.blue b {
+        color: #285a9e;
+      }
+      .callout.green {
+        background: #eafaf1;
+        border-color: #bdebd1;
+        border-left-color: #25aa6a;
+      }
+      .callout.green b {
+        color: #11653e;
+      }
+      .callout.amber {
+        background: #fff8e6;
+        border-color: #f5df9e;
+        border-left-color: #e8ad2b;
+      }
+      .callout.amber b {
+        color: #94600c;
+      }
+      .callout.red {
+        background: #fff0ef;
+        border-color: #f6d2cf;
+        border-left-color: #df6b62;
+      }
+      .callout.red b {
+        color: #a53c35;
+      }
+      .diagram {
+        background: #faf9ff;
+        border: 1px solid #e6e0f6;
+        border-radius: 14px;
+        padding: 18px;
+        margin: 18px 0;
+        overflow-x: auto;
+      }
+      .diagram-title {
+        color: #4934b5;
+        font-weight: 800;
+        margin-bottom: 12px;
+      }
+      .drive-row {
+        display: flex;
+        gap: 12px;
+        align-items: stretch;
+        flex-wrap: wrap;
+      }
+      .drive {
+        flex: 1 1 130px;
+        min-width: 0;
+        border: 1px solid #d9d2f2;
+        border-radius: 12px;
+        background: #fff;
+        padding: 14px;
+        text-align: center;
+      }
+      .drive strong {
+        display: block;
+        color: #4934b5;
+      }
+      .drive span {
+        font-size: 13px;
+        color: #64748b;
+      }
+      .block-row {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+      .block-row span {
+        flex: 1 1 42px;
+        padding: 8px 4px;
+        text-align: center;
+        background: #eee8ff;
+        border-radius: 7px;
+        color: #4934b5;
+        font-size: 12px;
+        font-weight: 750;
+      }
+      .mirror-note {
+        margin-top: 12px;
+        padding: 10px 12px;
+        background: #eafaf1;
+        border-radius: 9px;
+        color: #11653e;
+        font-size: 13px;
+        font-weight: 650;
+      }
+      .pill {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 99px;
+        background: #eee8ff;
+        color: #6240ae;
+        font-size: 11px;
+        font-weight: 800;
+      }
+      .data-block {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin: 14px 0;
+      }
+      .data-block > div {
+        background: #f8f7ff;
+        border: 1px solid #e6e0f6;
+        border-radius: 12px;
+        padding: 14px;
+      }
+      .data-block strong {
+        display: block;
+        color: #4934b5;
+      }
+      @media (max-width: 760px) {
+        .lesson-overview,
+        .device-grid,
+        .two-col,
+        .raid-cards {
+          grid-template-columns: 1fr;
+        }
+        .data-block {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      aria-label="Reading progress"
+      aria-valuemax="100"
+      aria-valuemin="0"
+      aria-valuenow="0"
+      class="reading-progress"
+      id="readingProgress"
+      role="progressbar"
+    ></div>
+    <header class="mobile-header">
+      <button
+        aria-controls="sidebar"
+        aria-expanded="false"
+        aria-label="Open lesson navigation"
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+      >
+        ☰
+      </button>
+      <div class="mobile-brand">
+        Tr.Sun Education<span>Learn · Explore · Achieve</span>
+      </div>
+    </header>
+    <div aria-hidden="true" class="overlay" id="overlay"></div>
+    <aside aria-label="Lesson navigation" class="sidebar" id="sidebar">
+      <a
+        aria-label="Tr.Sun Education Topic 1 dashboard"
+        class="brand"
+        href="topic-01.html"
+        ><div aria-hidden="true" class="brand-logo">
+          <svg
+            fill="none"
+            height="33"
+            viewbox="0 0 40 40"
+            width="33"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M4 15.5 20 8l16 7.5L20 23 4 15.5Z"
+              stroke="white"
+              stroke-linejoin="round"
+              stroke-width="2.4"
+            ></path>
+            <path
+              d="M11 19.5V26c5.3 4.3 12.7 4.3 18 0v-6.5"
+              stroke="white"
+              stroke-linecap="round"
+              stroke-width="2.4"
+            ></path>
+            <path
+              d="M35.5 17v11"
+              stroke="white"
+              stroke-linecap="round"
+              stroke-width="2.4"
+            ></path>
+            <circle cx="35.5" cy="30" fill="white" r="2"></circle>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">Tr.Sun Education</span
+          ><span class="brand-tagline">Learn · Explore · Achieve</span>
+        </div></a
+      >
+      <div class="sidebar-scroll">
+        <p class="sidebar-label">Current lesson</p>
+        <div class="current-lesson">
+          <span class="eyebrow">Topic 1 · Lesson 2</span>
+          <strong>Storage Technologies</strong>
+        </div>
+        <p class="sidebar-label">On this page</p>
+        <nav aria-label="Section navigation">
+          <ol class="side-nav">
+            <li>
+              <a href="#section-1"
+                ><span class="nav-num">01</span>Introduction to Storage</a
+              >
+            </li>
+            <li>
+              <a href="#section-2"
+                ><span class="nav-num">02</span>Storage Capacity</a
+              >
+            </li>
+            <li>
+              <a href="#section-3"
+                ><span class="nav-num">03</span>Solid-State Storage</a
+              >
+            </li>
+            <li>
+              <a href="#section-4"
+                ><span class="nav-num">04</span>Hard Disk Drives (HDDs)</a
+              >
+            </li>
+            <li>
+              <a href="#section-5"><span class="nav-num">05</span>HDD vs SSD</a>
+            </li>
+            <li>
+              <a href="#section-6"
+                ><span class="nav-num">06</span>RAID Storage</a
+              >
+            </li>
+            <li>
+              <a href="#section-7"
+                ><span class="nav-num">07</span>RAID 0 – Performance</a
+              >
+            </li>
+            <li>
+              <a href="#section-8"
+                ><span class="nav-num">08</span>RAID 1 – Data Protection</a
+              >
+            </li>
+            <li>
+              <a href="#section-9"
+                ><span class="nav-num">09</span>RAID 0 vs RAID 1</a
+              >
+            </li>
+            <li>
+              <a href="#section-10"
+                ><span class="nav-num">10</span>Choosing Storage</a
+              >
+            </li>
+          </ol>
+        </nav>
+      </div>
+      <div class="sidebar-foot">
+        Edexcel International A Level IT<br /><strong>Created by Tr. Sun</strong
+        ><br />© Tr.Sun Education
+      </div>
+    </aside>
+    <main class="main" id="mainContent">
+      <div class="content">
+        <div class="breadcrumbs">
+          <a href="index.html">Home</a><span class="sep">›</span
+          ><a href="topic-01.html">Topic 1</a><span class="sep">›</span
+          ><span>1.2 Storage Technologies</span>
+        </div>
+        <section aria-labelledby="pageTitle" class="hero">
+          <div class="badges">
+            <span class="badge">🎓 AS Level</span
+            ><span class="badge">📘 Unit 1</span
+            ><span class="badge">Topic 1.2</span>
+          </div>
+          <h1 id="pageTitle">Storage Technologies</h1>
+          
+          
+        </section>
+
+        <section class="lesson-section" id="section-1">
+          <div class="section-top">
+            <div class="section-icon">💾</div>
+            <div>
+              <small>Section 01</small>
+              <h2>Introduction to Storage</h2>
+              <p class="section-subtitle">
+                What storage is and why digital devices need it.
+              </p>
+            </div>
+          </div>
+          <p>
+            <b>Storage</b> is an essential part of almost every digital device.
+            It is used to save data, files, programs and information so that
+            they can be accessed and used again in the future.
+          </p>
+          <p>
+            Storage can be built into a device or connected externally as a
+            separate storage device. It is found in desktop computers, laptops,
+            tablets, mobile phones and games consoles.
+          </p>
+          <div class="device-grid">
+            <div class="device">
+              <div class="device-icon">▤</div>
+              <h3>Hard Disk Drive (HDD)</h3>
+              <p>
+                A magnetic storage device that uses spinning disks to store
+                data.
+              </p>
+            </div>
+            <div class="device">
+              <div class="device-icon">▣</div>
+              <h3>Solid-State Drive (SSD)</h3>
+              <p>
+                An electronic storage device that uses flash memory and has no
+                moving parts.
+              </p>
+            </div>
+            <div class="device">
+              <div class="device-icon">◉</div>
+              <h3>Optical Disk Drive</h3>
+              <p>
+                Uses laser technology to read data from, and sometimes write
+                data to, CDs, DVDs and Blu-ray discs.
+              </p>
+            </div>
+          </div>
+          <div class="definition">
+            <b>Two important factors when choosing storage</b>
+            <p>
+              <b>Storage capacity</b> – how much data the storage device can
+              hold. <b>Type of storage</b> – how the data is stored and how the
+              device operates.
+            </p>
+          </div>
+        </section>
+        <section class="lesson-section" id="section-2">
+          <div class="section-top">
+            <div class="section-icon">📦</div>
+            <div>
+              <small>Section 02</small>
+              <h2>Storage Capacity</h2>
+              <p class="section-subtitle">
+                Measuring how much information a storage device can hold.
+              </p>
+            </div>
+          </div>
+          <p>
+            <b>Storage capacity</b> refers to the maximum amount of data that a
+            storage device can store. It is usually measured in bytes and larger
+            units.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Unit</th>
+                  <th>Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Bit (b)</td>
+                  <td>The smallest unit of data, represented by 0 or 1.</td>
+                </tr>
+                <tr>
+                  <td>Byte (B)</td>
+                  <td>8 bits.</td>
+                </tr>
+                <tr>
+                  <td>Kilobyte (KB)</td>
+                  <td>Approximately 1,000 bytes.</td>
+                </tr>
+                <tr>
+                  <td>Megabyte (MB)</td>
+                  <td>Approximately 1,000 KB.</td>
+                </tr>
+                <tr>
+                  <td>Gigabyte (GB)</td>
+                  <td>Approximately 1,000 MB.</td>
+                </tr>
+                <tr>
+                  <td>Terabyte (TB)</td>
+                  <td>Approximately 1,000 GB.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            For example, a photograph may require a few megabytes, a music file
+            may require several megabytes, a high-quality video may require
+            several gigabytes, and a large collection of movies may require
+            several terabytes.
+          </p>
+          <h3>Example: Choosing storage for a tablet</h3>
+          <p>
+            A user who wants to store thousands of photographs, videos, movies,
+            applications and games will need a tablet with a large storage
+            capacity.
+          </p>
+          <p>
+            However, adding a very large amount of built-in storage, such as 2
+            TB, can increase manufacturing cost and may affect the size and
+            weight of the device. A heavier tablet may be less convenient to
+            carry and use while travelling.
+          </p>
+          <div class="warning">
+            <b>Remember</b>
+            <p>
+              Manufacturers must balance storage capacity with cost, size,
+              weight and portability. A device should have enough storage for
+              the user's needs without adding unnecessary expense or bulk.
+            </p>
+          </div>
+        </section>
+        <section class="lesson-section" id="section-3">
+          <div class="section-top">
+            <div class="section-icon">⚡</div>
+            <div>
+              <small>Section 03</small>
+              <h2>Solid-State Storage</h2>
+              <p class="section-subtitle">
+                Electronic storage that is fast, compact and has no moving
+                parts.
+              </p>
+            </div>
+          </div>
+          <p>
+            <b>Solid-state storage</b> uses electronic components, particularly
+            integrated circuits and flash memory, to store data. Unlike magnetic
+            storage devices such as HDDs, it does not contain moving mechanical
+            parts.
+          </p>
+          <p>
+            Data is represented using binary values (0s and 1s) and stored in
+            electronic memory cells. A storage controller manages the writing
+            and retrieval of data. Since there are no spinning disks or moving
+            read/write heads, data can be accessed very quickly.
+          </p>
+          <h3>Examples of solid-state storage</h3>
+          <ul>
+            <li>Solid-State Drives (SSDs)</li>
+            <li>USB memory sticks</li>
+            <li>Memory cards</li>
+            <li>Storage built into smartphones and tablets</li>
+          </ul>
+          <div class="two-col">
+            <div class="feature-card good">
+              <h3>Advantages</h3>
+              <ul>
+                <li>
+                  <b>High speed:</b> Reads and writes data faster than a
+                  traditional HDD.
+                </li>
+                <li>
+                  <b>No moving parts:</b> Less vulnerable to damage from
+                  movement, vibration and accidental drops.
+                </li>
+                <li>
+                  <b>Small and lightweight:</b> Suitable for portable devices.
+                </li>
+                <li>
+                  <b>Lower power use:</b> Generally consumes less power than an
+                  HDD.
+                </li>
+                <li><b>Silent:</b> No mechanical movement produces noise.</li>
+              </ul>
+            </div>
+            <div class="feature-card bad">
+              <h3>Disadvantages</h3>
+              <ul>
+                <li>
+                  <b>Higher cost for large capacities:</b> High-capacity SSDs
+                  are often more expensive than equivalent HDDs.
+                </li>
+                <li>
+                  <b>Write endurance:</b> Flash memory cells can only withstand
+                  a finite number of write and erase cycles.
+                </li>
+                <li>
+                  <b>Data recovery:</b> Recovery can be complicated after some
+                  types of SSD failure.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <h3>Where is solid-state storage used?</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Device</th>
+                  <th>Reason for using solid-state storage</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Smartphones</td>
+                  <td>Small size, low weight and resistance to movement.</td>
+                </tr>
+                <tr>
+                  <td>Tablets</td>
+                  <td>Compact and less vulnerable to physical shocks.</td>
+                </tr>
+                <tr>
+                  <td>USB memory sticks</td>
+                  <td>Portable and convenient for transferring files.</td>
+                </tr>
+                <tr>
+                  <td>Modern laptops</td>
+                  <td>
+                    Fast performance, low weight and lower power consumption.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Desktop computers</td>
+                  <td>Fast operating system and application loading.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tip">
+            <b>Exam focus</b>
+            <p>
+              Solid-state storage is suitable for portable devices because it is
+              small, lightweight, fast and has no moving parts. It is therefore
+              generally less likely than an HDD to be damaged by an accidental
+              drop.
+            </p>
+          </div>
+        </section>
+        <section class="lesson-section" id="section-4">
+          <div class="section-top">
+            <div class="section-icon">🖴</div>
+            <div>
+              <small>Section 04</small>
+              <h2>Hard Disk Drives (HDDs)</h2>
+              <p class="section-subtitle">
+                Magnetic storage that uses rotating platters and read/write
+                heads.
+              </p>
+            </div>
+          </div>
+          <p>
+            A <b>Hard Disk Drive (HDD)</b> is a magnetic storage device that
+            stores data on rotating magnetic disks called <b>platters</b>.
+            Unlike an SSD, an HDD contains moving mechanical components.
+          </p>
+          <h3>Main components of an HDD</h3>
+          <ul>
+            <li>
+              <b>Platters:</b> Circular disks where data is stored magnetically.
+            </li>
+            <li><b>Spindle motor:</b> Rotates the platters at high speed.</li>
+            <li>
+              <b>Read/write head:</b> Reads data from and writes data onto the
+              platters.
+            </li>
+            <li>
+              <b>Actuator arm:</b> Moves the read/write head to the correct
+              position.
+            </li>
+          </ul>
+          <p>
+            When data is saved, the read/write head changes magnetic patterns on
+            the platter. When data is needed, the head detects these patterns
+            and retrieves the information.
+          </p>
+          <div class="two-col">
+            <div class="feature-card good">
+              <h3>Advantages</h3>
+              <ul>
+                <li>Generally cheaper per gigabyte.</li>
+                <li>Available in large storage capacities.</li>
+                <li>
+                  Suitable for storing large files such as videos, photographs
+                  and backups.
+                </li>
+                <li>Useful for bulk storage at a relatively low cost.</li>
+              </ul>
+            </div>
+            <div class="feature-card bad">
+              <h3>Disadvantages</h3>
+              <ul>
+                <li>Generally slower than SSDs.</li>
+                <li>Moving parts can be damaged by physical shocks.</li>
+                <li>Generally larger and heavier.</li>
+                <li>Usually consumes more power.</li>
+                <li>Can produce noise during operation.</li>
+              </ul>
+            </div>
+          </div>
+          <p>
+            <b>Common uses:</b> desktop computers, external hard drives,
+            servers, network storage systems and computers that need large
+            amounts of affordable storage.
+          </p>
+        </section>
+        <section class="lesson-section" id="section-5">
+          <div class="section-top">
+            <div class="section-icon">⚖️</div>
+            <div>
+              <small>Section 05</small>
+              <h2>Comparison Between HDD and SSD</h2>
+              <p class="section-subtitle">
+                Understanding the differences and why a computer may use both.
+              </p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>HDD</th>
+                  <th>SSD</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Technology</td>
+                  <td>Magnetic storage</td>
+                  <td>Electronic flash memory</td>
+                </tr>
+                <tr>
+                  <td>Moving parts</td>
+                  <td>Yes</td>
+                  <td>No</td>
+                </tr>
+                <tr>
+                  <td>Speed</td>
+                  <td>Generally slower</td>
+                  <td>Generally faster</td>
+                </tr>
+                <tr>
+                  <td>Weight</td>
+                  <td>Generally heavier</td>
+                  <td>Generally lighter</td>
+                </tr>
+                <tr>
+                  <td>Physical durability</td>
+                  <td>More vulnerable to shocks</td>
+                  <td>More resistant to shocks</td>
+                </tr>
+                <tr>
+                  <td>Noise</td>
+                  <td>Can produce noise</td>
+                  <td>Silent</td>
+                </tr>
+                <tr>
+                  <td>Power consumption</td>
+                  <td>Generally higher</td>
+                  <td>Generally lower</td>
+                </tr>
+                <tr>
+                  <td>Cost per GB</td>
+                  <td>Generally cheaper</td>
+                  <td>Generally more expensive at high capacities</td>
+                </tr>
+                <tr>
+                  <td>Best suited for</td>
+                  <td>Large, affordable storage</td>
+                  <td>Fast storage and portable devices</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Why do many computers use both HDD and SSD?</h3>
+          <p>
+            Each type of storage has different advantages. A computer can use an
+            SSD for speed and an HDD for large, lower-cost storage.
+          </p>
+          <ul>
+            <li>
+              <b>SSD:</b> Stores the operating system and application software
+              so the computer can start and load programs quickly.
+            </li>
+            <li>
+              <b>HDD:</b> Stores large files such as videos, photographs,
+              documents and backups.
+            </li>
+          </ul>
+          <div class="definition">
+            <b>Example computer setup</b>
+            <p>
+              A desktop computer might contain a 512 GB SSD for Windows and
+              applications, together with a 2 TB HDD for personal files, videos
+              and other large data. This combines fast performance with plenty
+              of storage space.
+            </p>
+          </div>
+        </section>
+        <section class="lesson-section" id="section-6">
+          <div class="section-top">
+            <div class="section-icon">🗄️</div>
+            <div>
+              <small>Section 06</small>
+              <h2>RAID Storage</h2>
+              <p class="section-subtitle">
+                Combining multiple storage devices to work together.
+              </p>
+            </div>
+          </div>
+          <p>
+            <b>RAID</b> stands for <b>Redundant Array of Independent Disks</b>.
+            It is a storage technology in which multiple physical storage
+            devices, usually HDDs or SSDs, are combined to work together as one
+            storage system.
+          </p>
+          <p>
+            RAID can be designed to improve storage performance, protect data
+            against drive failure, or combine storage capacity. Different RAID
+            levels are designed for different purposes.
+          </p>
+          <h3>Where is RAID used?</h3>
+          <ul>
+            <li>Servers</li>
+            <li>Data centres</li>
+            <li>Supercomputers</li>
+            <li>Large business storage systems</li>
+            <li>Systems that process large amounts of data</li>
+          </ul>
+          <h3>Why is RAID storage needed?</h3>
+          <p>
+            Some computers perform intensive tasks and need to store, read and
+            write huge amounts of data. For example, a computer used for data
+            mining may need to process enormous quantities of information. A
+            single storage device may not provide enough performance or
+            capacity.
+          </p>
+          <p>
+            RAID allows several smaller storage devices to work together. In
+            some situations, combining smaller drives may be more economical
+            than buying one very large drive, although the total cost depends on
+            the drives and RAID setup.
+          </p>
+          <div class="warning">
+            <b>Two RAID levels in this lesson</b>
+            <p>
+              RAID 0 is mainly used to improve performance. RAID 1 is mainly
+              used to protect data through mirroring.
+            </p>
+          </div>
+        </section>
+        <section class="lesson-section" id="section-7">
+          <div class="section-top">
+            <div class="section-icon">🚀</div>
+            <div>
+              <small>Section 07</small>
+              <h2>RAID 0 – Improving Performance</h2>
+              <p class="section-subtitle">
+                Using data striping to spread data across multiple drives.
+              </p>
+            </div>
+          </div>
+          <p>
+            <b>RAID 0</b> is a type of RAID storage mainly used to increase data
+            transfer performance. It works by splitting data into smaller blocks
+            and distributing these blocks across multiple storage devices. This
+            process is called <b>data striping</b>.
+          </p>
+          <h3>How does RAID 0 work?</h3>
+          <p>
+            Imagine a computer needs to save a large file. Instead of writing
+            the entire file to one drive, RAID 0 divides the data into smaller
+            blocks. These blocks are then written across multiple drives.
+            Because the drives can work at the same time, overall data transfer
+            performance can improve.
+          </p>
+          <div class="diagram">
+            <div class="diagram-title">
+              RAID 0 – Data is split across two drives
+            </div>
+            <div class="block-row">
+              <span class="data-block">Block A1</span
+              ><span class="data-block alt">Block A2</span
+              ><span class="data-block">Block A3</span
+              ><span class="data-block alt">Block A4</span>
+            </div>
+            <div class="arrow">↓   Data is distributed   ↓</div>
+            <div class="drive-row">
+              <div class="drive">
+                <strong>Drive 1</strong>
+                <div class="block-row">
+                  <span class="data-block">A1</span
+                  ><span class="data-block">A3</span>
+                </div>
+                <small>Stores alternating blocks</small>
+              </div>
+              <div class="drive green">
+                <strong>Drive 2</strong>
+                <div class="block-row">
+                  <span class="data-block alt">A2</span
+                  ><span class="data-block alt">A4</span>
+                </div>
+                <small>Stores alternating blocks</small>
+              </div>
+            </div>
+            <div class="mirror-note">
+              Both drives read or write their blocks at the same time.
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="feature-card good">
+              <h3>Advantages</h3>
+              <ul>
+                <li>Increased read/write performance.</li>
+                <li>Combines the capacity of the drives.</li>
+                <li>Allows simultaneous data operations.</li>
+              </ul>
+            </div>
+            <div class="feature-card bad">
+              <h3>Disadvantages</h3>
+              <ul>
+                <li>No data protection or redundancy.</li>
+                <li>
+                  If one drive fails, the entire array may become unusable and
+                  its data may be lost.
+                </li>
+                <li>Requires at least two drives.</li>
+              </ul>
+            </div>
+          </div>
+          <p>
+            <b>Example:</b> A high-performance computer or supercomputer may use
+            RAID 0 when fast data access is important.
+          </p>
+          <div class="warning">
+            <b>Important</b>
+            <p>
+              RAID 0 improves performance, but it does not provide a backup or
+              protection against drive failure. If one drive fails, the data
+              across the array may be lost.
+            </p>
+          </div>
+        </section>
+        <section class="lesson-section" id="section-8">
+          <div class="section-top">
+            <div class="section-icon">🛡️</div>
+            <div>
+              <small>Section 08</small>
+              <h2>RAID 1 – Protecting Data</h2>
+              <p class="section-subtitle">
+                Keeping identical copies of data on multiple drives.
+              </p>
+            </div>
+          </div>
+          <p>
+            <b>RAID 1</b> is a type of RAID storage mainly used to protect data.
+            It stores identical copies of data on two or more storage devices.
+            This process is called <b>mirroring</b>.
+          </p>
+          <h3>How does RAID 1 work?</h3>
+          <p>
+            Imagine a computer has two storage drives. When the computer saves a
+            file to the first drive, the same data is also saved to the second
+            drive. Both drives contain identical copies of the information.
+          </p>
+          <div class="diagram">
+            <div class="diagram-title">
+              RAID 1 – The same data is copied to both drives
+            </div>
+            <div class="block-row">
+              <span class="data-block">File A</span
+              ><span class="data-block">File B</span
+              ><span class="data-block">File C</span>
+            </div>
+            <div class="arrow">↙          ↘</div>
+            <div class="drive-row">
+              <div class="drive">
+                <strong>Drive 1</strong>
+                <div class="block-row">
+                  <span class="data-block">A</span
+                  ><span class="data-block">B</span
+                  ><span class="data-block">C</span>
+                </div>
+                <small>Original copy</small>
+              </div>
+              <div class="drive green">
+                <strong>Drive 2</strong>
+                <div class="block-row">
+                  <span class="data-block">A</span
+                  ><span class="data-block">B</span
+                  ><span class="data-block">C</span>
+                </div>
+                <small>Mirrored copy</small>
+              </div>
+            </div>
+            <div class="mirror-note">Both drives contain the same files.</div>
+          </div>
+          <p>
+            If Drive 1 fails, Drive 2 still contains the data. The failed drive
+            can be removed and replaced. The RAID system can then copy the data
+            to the replacement drive. The system can continue operating as long
+            as the remaining mirrored drive is working correctly.
+          </p>
+          <div class="two-col">
+            <div class="feature-card good">
+              <h3>Advantages</h3>
+              <ul>
+                <li>Identical copies of data are stored on multiple drives.</li>
+                <li>
+                  Data remains available if one drive in a two-drive mirror
+                  fails.
+                </li>
+                <li>
+                  A failed drive can be replaced without losing the remaining
+                  copy.
+                </li>
+                <li>Helps maintain data availability.</li>
+              </ul>
+            </div>
+            <div class="feature-card bad">
+              <h3>Disadvantages</h3>
+              <ul>
+                <li>Requires multiple drives.</li>
+                <li>
+                  Usable storage capacity is reduced because data is duplicated.
+                </li>
+                <li>
+                  Does not protect against every type of data loss, such as
+                  accidental deletion or malware affecting both copies.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <p>
+            <b>Example:</b> A business server may use RAID 1 to keep important
+            business files available if one of its drives fails.
+          </p>
+          <div class="tip">
+            <b>Important</b>
+            <p>
+              RAID 1 protects against a drive failure by keeping a mirrored copy
+              on another drive. However, RAID 1 is not a replacement for a
+              separate backup.
+            </p>
+          </div>
+        </section>
+        <section class="lesson-section" id="section-9">
+          <div class="section-top">
+            <div class="section-icon">🔁</div>
+            <div>
+              <small>Section 09</small>
+              <h2>Comparison Between RAID 0 and RAID 1</h2>
+              <p class="section-subtitle">
+                Know the different purposes of striping and mirroring.
+              </p>
+            </div>
+          </div>
+          <div class="raid-cards">
+            <div class="raid-card">
+              <h3>RAID 0</h3>
+              <span class="pill">PERFORMANCE</span>
+              <p>
+                Splits data into blocks and distributes them across drives. This
+                is called <b>striping</b>.
+              </p>
+              <ul>
+                <li>Improves data transfer performance.</li>
+                <li>Combines drive capacity.</li>
+                <li>Does not provide redundancy.</li>
+              </ul>
+            </div>
+            <div class="raid-card r1">
+              <h3>RAID 1</h3>
+              <span class="pill">DATA PROTECTION</span>
+              <p>
+                Stores identical copies of data on multiple drives. This is
+                called <b>mirroring</b>.
+              </p>
+              <ul>
+                <li>
+                  Protects against a single drive failure in a two-drive mirror.
+                </li>
+                <li>Provides a copy of the data on another drive.</li>
+                <li>Reduces usable storage capacity.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>RAID 0</th>
+                  <th>RAID 1</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Main purpose</td>
+                  <td>Increase performance</td>
+                  <td>Protect data</td>
+                </tr>
+                <tr>
+                  <td>Method</td>
+                  <td>Striping</td>
+                  <td>Mirroring</td>
+                </tr>
+                <tr>
+                  <td>Data arrangement</td>
+                  <td>Data split across drives</td>
+                  <td>Identical data on each drive</td>
+                </tr>
+                <tr>
+                  <td>Usable capacity (two equal drives)</td>
+                  <td>Combined capacity</td>
+                  <td>Capacity of one drive</td>
+                </tr>
+                <tr>
+                  <td>Data protection</td>
+                  <td>No redundancy</td>
+                  <td>Can tolerate one drive failure</td>
+                </tr>
+                <tr>
+                  <td>If one drive fails</td>
+                  <td>Entire array may be lost</td>
+                  <td>Data remains on the other drive</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Example using two 1 TB drives</h3>
+          <div class="two-col">
+            <div class="feature-card">
+              <h3>RAID 0: 2 TB usable</h3>
+              <div class="drive-row">
+                <div class="drive">
+                  <strong>Drive 1</strong><small>1 TB · Part of data</small>
+                </div>
+                <div class="drive green">
+                  <strong>Drive 2</strong><small>1 TB · Part of data</small>
+                </div>
+              </div>
+              <p class="muted">
+                The drives store different parts of the data. Their capacities
+                are combined.
+              </p>
+            </div>
+            <div class="feature-card">
+              <h3>RAID 1: 1 TB usable</h3>
+              <div class="drive-row">
+                <div class="drive">
+                  <strong>Drive 1</strong><small>1 TB · Same data</small>
+                </div>
+                <div class="drive green">
+                  <strong>Drive 2</strong><small>1 TB · Same data</small>
+                </div>
+              </div>
+              <p class="muted">
+                Both drives store the same data. Only 1 TB is available for
+                unique data.
+              </p>
+            </div>
+          </div>
+          <div class="definition">
+            <b>Easy way to remember</b>
+            <p>
+              <b>RAID 0 = Performance.</b> <b>RAID 1 = Protection.</b> RAID 0
+              spreads data across drives; RAID 1 duplicates data across drives.
+            </p>
+          </div>
+        </section>
+        <section class="lesson-section" id="section-10">
+          <div class="section-top">
+            <div class="section-icon">🎯</div>
+            <div>
+              <small>Section 10</small>
+              <h2>Choosing the Correct Storage Technology</h2>
+              <p class="section-subtitle">
+                Match the storage technology to the device and its requirements.
+              </p>
+            </div>
+          </div>
+          <p>
+            Different situations require different storage technologies. The
+            best choice depends on capacity, speed, cost, portability,
+            durability and the need for data protection.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Situation</th>
+                  <th>Suitable storage</th>
+                  <th>Reason</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Smartphone</td>
+                  <td>Solid-state storage</td>
+                  <td>Small, lightweight and resistant to physical shocks.</td>
+                </tr>
+                <tr>
+                  <td>Tablet</td>
+                  <td>Solid-state storage</td>
+                  <td>Fast and suitable for portable devices.</td>
+                </tr>
+                <tr>
+                  <td>Gaming computer</td>
+                  <td>SSD</td>
+                  <td>Fast loading of games and applications.</td>
+                </tr>
+                <tr>
+                  <td>Desktop storing large files</td>
+                  <td>HDD</td>
+                  <td>Large capacity at a lower cost.</td>
+                </tr>
+                <tr>
+                  <td>Computer needing speed and large capacity</td>
+                  <td>SSD + HDD</td>
+                  <td>Combines speed with affordable bulk storage.</td>
+                </tr>
+                <tr>
+                  <td>High-performance computer</td>
+                  <td>RAID 0</td>
+                  <td>
+                    Multiple drives can read and write data simultaneously.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    Business server needing protection against drive failure
+                  </td>
+                  <td>RAID 1</td>
+                  <td>Stores identical copies of data on multiple drives.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Factors to consider when choosing storage</h3>
+          <ol>
+            <li><b>Capacity:</b> How much data needs to be stored?</li>
+            <li>
+              <b>Speed:</b> How quickly does the data need to be accessed?
+            </li>
+            <li><b>Cost:</b> How much money is available?</li>
+            <li>
+              <b>Portability:</b> Does the storage need to be small and
+              lightweight?
+            </li>
+            <li>
+              <b>Durability:</b> Is the device likely to experience movement,
+              vibration or accidental drops?
+            </li>
+            <li>
+              <b>Data protection:</b> Is it important to keep data available if
+              a drive fails?
+            </li>
+          </ol>
+          <div class="warning">
+            <b>When answering an exam question</b>
+            <p>
+              Always link your choice to the situation. For example, do not
+              simply write “use an SSD”; explain that an SSD is fast,
+              lightweight and has no moving parts, making it suitable for a
+              portable tablet.
+            </p>
+          </div>
+        </section>
+        <nav aria-label="Other lessons" class="lesson-navigation">
+          <a href="topic-01-01.html">← Topic 1.1</a
+          ><a href="topic-01-03.html">Topic 1.3 →</a>
+        </nav>
+        <footer class="page-footer">
+          <strong>Tr.Sun Education</strong>
+          <p>Edexcel International A Level IT</p>
+          <p>Created by Tr. Sun</p>
+        </footer>
+      </div>
+    </main>
+    <button
+      aria-label="Back to top"
+      class="to-top"
+      id="toTop"
+      title="Back to top"
+      type="button"
+    >
+      ↑
+    </button>
+    <script>
+      (() => {
+        "use strict";
+        const body = document.body;
+        const menuButton = document.getElementById("menuToggle");
+        const overlay = document.getElementById("overlay");
+        const sidebar = document.getElementById("sidebar");
+        const progress = document.getElementById("readingProgress");
+        const toTop = document.getElementById("toTop");
+        const links = [...document.querySelectorAll(".side-nav a")];
+        const sections = [...document.querySelectorAll(".lesson-section")];
+        let lastFocus = null;
+        function setMenu(open) {
+          body.classList.toggle("menu-open", open);
+          menuButton.setAttribute("aria-expanded", String(open));
+          menuButton.setAttribute(
+            "aria-label",
+            open ? "Close lesson navigation" : "Open lesson navigation",
+          );
+          if (open) {
+            lastFocus = document.activeElement;
+            sidebar.querySelector(".side-nav a")?.focus();
+          } else if (lastFocus && window.innerWidth <= 900) {
+            menuButton.focus();
+          }
+        }
+        menuButton.addEventListener("click", () =>
+          setMenu(!body.classList.contains("menu-open")),
+        );
+        overlay.addEventListener("click", () => setMenu(false));
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && body.classList.contains("menu-open"))
+            setMenu(false);
         });
-      }
-      let scheduled = false;
-      window.addEventListener('scroll', () => {
-        if (scheduled) return;
-        scheduled = true;
-        requestAnimationFrame(() => { updateScroll(); scheduled = false; });
-      }, { passive: true });
-      window.addEventListener('resize', updateScroll);
-      toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
-      updateScroll();
-    })();
-  </script>
-</body>
+        links.forEach((link) =>
+          link.addEventListener("click", () => {
+            if (body.classList.contains("menu-open")) setMenu(false);
+          }),
+        );
+        window.addEventListener("resize", () => {
+          if (window.innerWidth > 900 && body.classList.contains("menu-open"))
+            setMenu(false);
+        });
+        function updateScroll() {
+          const available =
+            document.documentElement.scrollHeight - window.innerHeight;
+          const percent =
+            available > 0
+              ? Math.min(100, Math.max(0, (window.scrollY / available) * 100))
+              : 100;
+          progress.style.width = percent.toFixed(2) + "%";
+          progress.setAttribute("aria-valuenow", Math.round(percent));
+          toTop.classList.toggle("visible", window.scrollY > 470);
+          let current = sections[0]?.id;
+          const threshold = window.innerWidth <= 900 ? 140 : 95;
+          for (const section of sections) {
+            if (section.getBoundingClientRect().top <= threshold)
+              current = section.id;
+          }
+          links.forEach((link) => {
+            const active = link.hash === "#" + current;
+            link.classList.toggle("active", active);
+            if (active) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+          });
+        }
+        let scheduled = false;
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (scheduled) return;
+            scheduled = true;
+            requestAnimationFrame(() => {
+              updateScroll();
+              scheduled = false;
+            });
+          },
+          { passive: true },
+        );
+        window.addEventListener("resize", updateScroll);
+        toTop.addEventListener("click", () =>
+          window.scrollTo({
+            top: 0,
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+              .matches
+              ? "auto"
+              : "smooth",
+          }),
+        );
+        updateScroll();
+      })();
+    </script>
+  </body>
 </html>
